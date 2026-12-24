@@ -1,0 +1,143 @@
+{
+  "status": "CALIBRATED_ON_VALIDATION_ONLY",
+  "calibration_split": "validation",
+  "checkpoint": "ARCH_ULTIME_complete_v15.pt",
+  "checkpoint_sha256": "334291698ccecf6d57f7ba87fb036c62fffab930e573790aaec14335eba95274",
+  "validation_rows": 109,
+  "validation_windows": 636,
+  "validation_valid_tokens": 55329,
+  "calibration_batch_size": 8,
+  "right_padding_excluded_from_statistics": true,
+  "target_key_keep_fraction": 0.7,
+  "key_gate_layers": [
+    {
+      "layer": 0,
+      "samples": 55329,
+      "threshold": 0.7394763827323914,
+      "raw_probability_keep_fraction": 0.6999945640563965,
+      "probability_quantiles": {
+        "0.01": 0.6067996621131897,
+        "0.05": 0.6399675607681274,
+        "0.1": 0.6761237978935242,
+        "0.25": 0.7302319407463074,
+        "0.5": 0.7671172618865967,
+        "0.75": 0.7996829152107239,
+        "0.9": 0.8316620588302612,
+        "0.95": 0.846277117729187,
+        "0.99": 0.8652535676956177
+      }
+    },
+    {
+      "layer": 1,
+      "samples": 55329,
+      "threshold": 0.7271367311477661,
+      "raw_probability_keep_fraction": 0.6999945640563965,
+      "probability_quantiles": {
+        "0.01": 0.5315065979957581,
+        "0.05": 0.6073878407478333,
+        "0.1": 0.6501369476318359,
+        "0.25": 0.7122191786766052,
+        "0.5": 0.771587610244751,
+        "0.75": 0.8193206787109375,
+        "0.9": 0.8751822710037231,
+        "0.95": 0.9033575654029846,
+        "0.99": 0.9290895462036133
+      }
+    }
+  ],
+  "tsn_risk_layers": [
+    {
+      "layer": 0,
+      "samples": 55329,
+      "threshold": 0.9102038741111755,
+      "risk_quantiles": {
+        "0.5": 0.9098743796348572,
+        "0.9": 0.9101449847221375,
+        "0.95": 0.9101797342300415,
+        "0.98": 0.9102038741111755,
+        "0.99": 0.9102135300636292,
+        "0.995": 0.9102178812026978
+      }
+    },
+    {
+      "layer": 1,
+      "samples": 55329,
+      "threshold": 0.85,
+      "risk_quantiles": {
+        "0.5": 0.372661828994751,
+        "0.9": 0.37609392404556274,
+        "0.95": 0.37687069177627563,
+        "0.98": 0.37770572304725647,
+        "0.99": 0.37820637226104736,
+        "0.995": 0.3786343038082123
+      }
+    }
+  ],
+  "selected_thresholds": {
+    "route_low_threshold": 0.08992016315460205,
+    "route_high_threshold": 0.629880964756012,
+    "ambiguity_margin": 0.016039647161960602,
+    "key_gate_thresholds": [
+      0.7394763827323914,
+      0.7271367311477661
+    ],
+    "confidence_thresholds": [
+      0.9102038741111755,
+      0.85
+    ]
+  },
+  "base_alarm_counts_by_layer": "not separately aggregated in batched mode; fallback calibration uses per-token diagnostic arrays",
+  "fallback_measurement": {
+    "fraction": 0.04218402645990349,
+    "target": 0.05,
+    "maximum": 0.1,
+    "candidate_sweep": [
+      {
+        "ambiguity_margin": 0.0,
+        "fallback_fraction": 0.013094398958954617
+      },
+      {
+        "ambiguity_margin": 0.000596511410549283,
+        "fallback_fraction": 0.014079415857868387
+      },
+      {
+        "ambiguity_margin": 0.002673456212505698,
+        "fallback_fraction": 0.01795622548753818
+      },
+      {
+        "ambiguity_margin": 0.005301055498421192,
+        "fallback_fraction": 0.02279997831155452
+      },
+      {
+        "ambiguity_margin": 0.010480308905243874,
+        "fallback_fraction": 0.0324874839595872
+      },
+      {
+        "ambiguity_margin": 0.016039647161960602,
+        "fallback_fraction": 0.04218402645990349
+      },
+      {
+        "ambiguity_margin": 0.02738027274608612,
+        "fallback_fraction": 0.06155903775596884
+      },
+      {
+        "ambiguity_margin": 0.041650235652923584,
+        "fallback_fraction": 0.08580491243290138
+      },
+      {
+        "ambiguity_margin": 0.05627978593111038,
+        "fallback_fraction": 0.11015019248495364
+      },
+      {
+        "ambiguity_margin": 0.08779144287109375,
+        "fallback_fraction": 0.15874134721393843
+      },
+      {
+        "ambiguity_margin": 0.12168169021606445,
+        "fallback_fraction": 0.20719694915866904
+      }
+    ]
+  },
+  "selection_policy": "two full validation passes; no test data used",
+  "warning": "Thresholds are empirical runtime controls, not probability calibration."
+}

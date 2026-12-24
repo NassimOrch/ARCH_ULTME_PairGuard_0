@@ -1,0 +1,127 @@
+{
+  "protocol": "same byte-tokenizer, same corpus splits, same 1700 optimizer updates, same corpus and context; batch size 8 for steps 1-650, 4 for 651-1700 in both models; best checkpoint selected on validation only",
+  "test_is_internal": true,
+  "runtime": {
+    "python": "3.13.5",
+    "pytorch": "2.10.0+cpu",
+    "device": "cpu",
+    "torch_threads": 1,
+    "seed": 20261222
+  },
+  "corpus": {
+    "manifest_sha256": "e012ef47a03dee9143e18ab948676bf85da2552a267150389267e2b5474c3738",
+    "version": "arch-ultime-fr-sections-v1",
+    "rows": {
+      "train": 878,
+      "validation": 109,
+      "test": 126
+    },
+    "unique_chunks": 1113,
+    "source_ids": [
+      "corrected_arch_1_fr",
+      "corrected_arch_2_fr",
+      "corrected_hl_modifier_fr",
+      "original_arch_1_fr",
+      "original_arch_2_fr",
+      "ultimate_proposal_fr"
+    ],
+    "split_policy": "section-group hash modulo 100: train <80, validation <90, test otherwise",
+    "external_ood_set": false
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "updates_per_model": 1700,
+    "batch_size_schedule": [
+      {
+        "end_step": 650,
+        "batch_size": 8
+      },
+      {
+        "end_step": 1700,
+        "batch_size": 4
+      }
+    ],
+    "validation_checkpoint_selection": "at most 16 validation documents and up to 4 context windows per document at each periodic checkpoint; best checkpoint selected by this deterministic subset"
+  },
+  "latency_protocol": {
+    "batch_size": 1,
+    "sequence_length_bytes": 96,
+    "warmup_runs": 5,
+    "measured_runs": 40,
+    "device": "CPU",
+    "threads": 1
+  },
+  "model_definitions": {
+    "arch": {
+      "vocab_size": 259,
+      "d_model": 48,
+      "n_layers": 2,
+      "max_seq_len": 96,
+      "window": 24,
+      "top_k": 6,
+      "lora_rank": 2,
+      "route_low_threshold": 0.08541141450405121,
+      "route_high_threshold": 0.6118408441543579,
+      "ambiguity_margin": 0.025337308645248413
+    },
+    "transformer_baseline": {
+      "vocab_size": 259,
+      "d_model": 72,
+      "n_layers": 1,
+      "max_seq_len": 96
+    },
+    "transformer_baseline_note": "single-head causal self-attention block, one layer"
+  },
+  "models": {
+    "arch": {
+      "parameter_count": 109901,
+      "best_validation_ce_from_training": 2.1976373207039632,
+      "validation_recomputed": {
+        "cross_entropy": 2.2817365727497414,
+        "perplexity": 9.793673076541886,
+        "tokens": 55221,
+        "batches": 636
+      },
+      "test": {
+        "cross_entropy": 2.2757669756323646,
+        "perplexity": 9.735382951359835,
+        "tokens": 55675,
+        "batches": 647
+      },
+      "forward_latency": {
+        "repeats": 40,
+        "median_ms": 7.232372000089526,
+        "p95_ms": 10.516851000375027,
+        "p99_ms": 12.682238000252255,
+        "tokens_per_second": 13273.65351212737
+      },
+      "selected_checkpoint": "artifacts/checkpoints/best_arch.pt"
+    },
+    "baseline": {
+      "parameter_count": 107755,
+      "best_validation_ce_from_training": 2.5027966868073683,
+      "validation_recomputed": {
+        "cross_entropy": 2.593769563250185,
+        "perplexity": 13.380113844884702,
+        "tokens": 55221,
+        "batches": 636
+      },
+      "test": {
+        "cross_entropy": 2.590849717666496,
+        "perplexity": 13.341102959162251,
+        "tokens": 55675,
+        "batches": 647
+      },
+      "forward_latency": {
+        "repeats": 40,
+        "median_ms": 0.8713194999927509,
+        "p95_ms": 2.4149830001078954,
+        "p99_ms": 3.050012000130664,
+        "tokens_per_second": 110177.7247046562
+      },
+      "selected_checkpoint": "artifacts/checkpoints/best_baseline.pt"
+    }
+  },
+  "parameter_count_gap_percent": 1.9719189914360276,
+  "comparison_scope_warning": "Small source-derived internal corpus; results are not evidence of broad language ability or external generalization."
+}

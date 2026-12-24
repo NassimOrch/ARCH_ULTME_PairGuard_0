@@ -1,0 +1,31 @@
+CUSTOM RESEARCH AND COMMERCIAL-USE LICENSE
+Version 1.0 — 24 December 2026
+Project author/rightsholder designated by the project owner: Bensalem Nassim.
+All rights reserved.
+
+1. SCOPE AND ATTRIBUTION
+This notice applies only to the ARCH_ULTIME / PairGuard_arch_v_0 deliverable that carries it, including its code, documentation and model artifacts, subject to third-party notices. The project owner identifies Bensalem Nassim as the sole and exclusive author/rightsholder for this project. This notice records that designation; it is not an independent legal verification of chain of title or third-party rights.
+
+2. NO-FEE CONDITION
+A zero-fee license may be granted only while the enterprise's total revenue, aggregated across all of its revenue streams and business activities, does not exceed USD 1,000,000. Revenue may not be split among affiliates, subsidiaries, brands, products, departments, contracts or payment channels to evade the threshold. The signed written agreement must define the relevant enterprise perimeter, accounting basis and measurement period. Until those items are defined in a signed agreement, this template does not itself grant commercial-use permission.
+
+3. COMMERCIAL USE ALWAYS REQUIRES A SIGNED WRITTEN AGREEMENT
+Any commercial, revenue-generating, production, hosted-service or business use, or any use on behalf of a commercial enterprise, requires a prior written agreement signed by Bensalem Nassim. The revenue threshold in Section 2 only determines whether a zero-fee arrangement may be considered; it does not automatically grant commercial rights. The signed agreement must specify the scope, term, users, redistribution rights, support (if any), fees and reporting obligations. No commercial license arises from downloading or possessing the package.
+
+4. LIMITED NON-COMMERCIAL USE
+Subject to applicable law and this notice, personal, academic and non-commercial research/evaluation use and internal non-commercial modification are permitted while this license remains in force, provided attribution and this notice are retained. Public redistribution, publication, mirroring, sublicensing, sale, rental, hosted access, or distribution of source, weights, datasets or complete packages is not permitted without the Author's prior written consent. The author alone decides when and where official Releases are published.
+
+5. THIRD-PARTY MATERIAL
+No rights are granted in third-party materials beyond their own licenses. The recipient must independently review all third-party notices before use or distribution.
+
+6. OWNERSHIP AND RESERVED RIGHTS
+No ownership is transferred. All rights not expressly granted are reserved to the Author. This is a custom license and is not OSI-approved or SPDX-standardized.
+
+7. WARRANTY AND LIABILITY
+The software, models, checkpoints and documents are research prototypes supplied "AS IS", without warranties, express or implied, including accuracy, fitness, non-infringement, safety, security or availability. To the maximum extent permitted by law, the Author is not liable for indirect, incidental, special or consequential loss.
+
+8. TERMINATION
+Permission terminates automatically upon material breach. On termination, stop the affected use and delete copies under your control except where retention is required by law. Ownership, restrictions, warranty and liability clauses survive.
+
+9. GOVERNING LAW
+No governing law or forum is selected by this template. A signed commercial agreement should complete that term with advice from qualified counsel in the relevant jurisdictions.

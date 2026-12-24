@@ -1,0 +1,66 @@
+{
+  "release_id": "ARCH_ULTIME_COMPLETE_RESEARCH_V1",
+  "date": "2026-12-24",
+  "status": "DELIVERABLES_READY_FINAL_HELDOUT_EVALUATION_INCOMPLETE",
+  "selected_global_updates": 1000,
+  "training_mode": "warm_start_finetune_after_HME_trainable_parameters_added",
+  "best_validation_subset_ce": 2.293501214834111,
+  "best_validation_subset_rows": 16,
+  "best_validation_subset_valid_tokens": 7073,
+  "calibration": {
+    "status": "CALIBRATED_ON_VALIDATION_ONLY",
+    "rows": 109,
+    "windows": 636,
+    "valid_tokens": 55329,
+    "target_key_keep_fraction": 0.7,
+    "measured_runtime_fallback_fraction": 0.04218402645990349,
+    "calibration_source_checkpoint": "ARCH_ULTIME_complete_v15.pt",
+    "calibration_source_checkpoint_sha256": "334291698ccecf6d57f7ba87fb036c62fffab930e573790aaec14335eba95274"
+  },
+  "checkpoints": {
+    "inference": "artifacts/checkpoints/ARCH_ULTIME_complete_final_inference.pt",
+    "inference_sha256": "f980d580e49c852154cbceb186c893796659b6f7e6f393e9c7fb5b5fbb25bb1f",
+    "training": "artifacts/checkpoints/ARCH_ULTIME_complete_final_training.pt",
+    "training_sha256": "c5723472173bd5b82d19b24c6f0dbe1fbb9d6603739821fc041834a2788b2c54",
+    "selected_training_checkpoint": "artifacts/checkpoints/ARCH_ULTIME_complete_v15.pt",
+    "selected_training_checkpoint_sha256": "334291698ccecf6d57f7ba87fb036c62fffab930e573790aaec14335eba95274"
+  },
+  "tests": {
+    "ARCH_ULTIME": 57,
+    "PairGuard_arch_v_0": 18,
+    "ARCH_ULTIME_ACCE": 20
+  },
+  "smoke_checks": {
+    "strict_checkpoint_load": true,
+    "forward_shape": [
+      1,
+      24,
+      259
+    ],
+    "finite_logits": true,
+    "one_token_generation": true
+  },
+  "final_heldout_evaluation": {
+    "status": "NOT_COMPLETED",
+    "attempted_batch_sizes": [
+      8,
+      32,
+      64
+    ],
+    "reason_observed": "evaluation process exceeded interactive execution window before output file was written",
+    "final_test_cross_entropy": null,
+    "final_forward_latency": null,
+    "final_generation_latency": null,
+    "final_transformer_comparison": null,
+    "historical_v3_report_is_not_final_checkpoint_evidence": true
+  },
+  "implementation_boundaries": {
+    "VPU": "software resource planner, not physical accelerator",
+    "NUCLEUS6": "local software control plane, not independent production security certification",
+    "HNSW": "small in-process research index",
+    "training": "warm-start fine-tuning, not from-scratch pretraining",
+    "raw_source_derived_JSONL": "excluded from release; regenerate from owner's private sources"
+  },
+  "public_release_performed": false,
+  "license": "No-fee permission may be considered only while aggregate enterprise revenue from all revenue streams does not exceed USD 1,000,000; all commercial use requires a prior written agreement signed by Bensalem Nassim."
+}

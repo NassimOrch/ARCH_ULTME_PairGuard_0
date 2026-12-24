@@ -1,0 +1,39 @@
+{
+  "model": {
+    "vocab_size": 259,
+    "d_model": 48,
+    "n_layers": 2,
+    "max_seq_len": 96,
+    "window": 24,
+    "top_k": 6,
+    "lora_rank": 2,
+    "route_low_threshold": 0.08541141450405121,
+    "route_high_threshold": 0.6118408441543579,
+    "ambiguity_margin": 0.025337308645248413
+  },
+  "learning_rate": 0.00035,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "batch_size": 4,
+  "eval_every": 100,
+  "checkpoint_every": 10,
+  "snapshot_every": 300,
+  "total_steps": 1700,
+  "torch_threads": 1,
+  "use_cuda": false,
+  "train_eval_rows": 16,
+  "training_regime_note": "batch_size 8 for steps 1-650; batch_size 4 for steps 651-1700 for both architectures, after CPU runtime profiling",
+  "sft_steps": 300,
+  "sft_learning_rate": 0.00012,
+  "sft_batch_size": 8,
+  "batch_size_schedule": [
+    {
+      "end_step": 650,
+      "batch_size": 8
+    },
+    {
+      "end_step": 1700,
+      "batch_size": 4
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "status": "TRAINED_EXPERIMENTAL_ADAPTATION",
+  "steps": 120,
+  "batch_size": 2,
+  "seq_len": 96,
+  "trainable_parameters": 48286,
+  "transferred_tensors": 100,
+  "data_rows": {
+    "train": 878,
+    "validation": 109
+  },
+  "data_sha256": {
+    "train": "ea9b1283ef0bda9fd9e99f5b57a08036bc3d333ebf97df736e80977cc3120e9c",
+    "validation": "a0a14092d97392c42c0b6baaf20478b9c78d45bd08800f08a88f2ee79722ae3a"
+  },
+  "checkpoint": "artifacts/checkpoints/ARCH_ULTIME_ACCE_C_EMB_120steps_seq96.pt",
+  "checkpoint_sha256": "a2d7b3a57530c04a6e7b3dd53e1327820394733b27b00daf963234ae9dc4b59f",
+  "history": [
+    {
+      "step": 30,
+      "train_ce": 2.276240110397339,
+      "validation_ce_per_byte": 2.53536426264752,
+      "validation_ppl_per_byte": 12.621027379661426,
+      "elapsed_seconds": 5.206464767456055
+    },
+    {
+      "step": 60,
+      "train_ce": 2.7483904361724854,
+      "validation_ce_per_byte": 2.4549273551958164,
+      "validation_ppl_per_byte": 11.645587526724801,
+      "elapsed_seconds": 13.116111516952515
+    },
+    {
+      "step": 90,
+      "train_ce": 2.225083827972412,
+      "validation_ce_per_byte": 2.419235813595345,
+      "validation_ppl_per_byte": 11.237268664931763,
+      "elapsed_seconds": 19.383970975875854
+    },
+    {
+      "step": 120,
+      "train_ce": 3.091655731201172,
+      "validation_ce_per_byte": 2.392540312416539,
+      "validation_ppl_per_byte": 10.941252870459508,
+      "elapsed_seconds": 24.548145532608032
+    }
+  ],
+  "caveat": "Four-view adaptation of ACCE-C; no META view. Not the original five-view ACCE implementation. No independent OOD/quality validation."
+}

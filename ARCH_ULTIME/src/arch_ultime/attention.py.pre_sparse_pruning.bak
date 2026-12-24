@@ -1,0 +1,401 @@
+from __future__ import annotations
+
+import torch
+from torch import nn
+import torch.nn.functional as F
+
+from .cord import CordeDLia, SuperCordEncoder
+from .governance import HLCTC
+from .adaptive import DynamicKeyGate, HLCTCSubspaceController, NucleusImmuneStack
+from .cache import AttentionKVCache, SharedKVCache
+
+
+class LoRALinear(nn.Module):
+    """Linear layer with additive low-rank adapter W' = W + alpha/r * B A."""
+    def __init__(self, in_features: int, out_features: int, rank: int = 4, alpha: float = 8.0,
+                 bias: bool = True):
+        super().__init__()
+        self.base = nn.Linear(in_features, out_features, bias=bias)
+        self.rank = int(rank)
+        self.scale = float(alpha) / max(1, self.rank)
+        if self.rank > 0:
+            self.lora_A = nn.Parameter(torch.empty(rank, in_features))
+            self.lora_B = nn.Parameter(torch.zeros(out_features, rank))
+            nn.init.kaiming_uniform_(self.lora_A, a=5 ** 0.5)
+        else:
+            self.register_parameter("lora_A", None)
+            self.register_parameter("lora_B", None)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        y = self.base(x)
+        if self.rank > 0:
+            y = y + F.linear(F.linear(x, self.lora_A), self.lora_B) * self.scale
+        return y
+
+
+class CRCField(nn.Module):
+    """Causal cumulative resonance field."""
+    def __init__(self, d_model: int):
+        super().__init__()
+        self.gate = nn.Parameter(torch.tensor(-2.0))
+
+    def forward(self, attended: torch.Tensor, confidence: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        weights = confidence.clamp_min(0.0)
+        numerator = torch.cumsum(attended * weights, dim=1)
+        denominator = torch.cumsum(weights, dim=1)
+        active = denominator > 1e-8
+        field = torch.where(active, numerator / denominator.clamp_min(1e-8), torch.zeros_like(numerator))
+        return torch.sigmoid(self.gate) * field, active.squeeze(-1)
+
+
+class AttentionRevers(nn.Module):
+    """ARCH Super-Attention with causal KV precomputation, gated keys, subspaces,
+    TSN-criticality beam control, four paths, and a six-module immune overlay.
+
+    Shared K/V are projected once by ARCHS and reused by every layer. Layer-local
+    K/V are projected once per token and retained in an append-only inference cache.
+    """
+    def __init__(self, d_model: int, window: int = 32, top_k: int = 8,
+                 confidence_threshold: float = 0.85, ambiguity_margin: float = 0.002,
+                 route_low_threshold: float = 0.20, route_high_threshold: float = 0.70,
+                 lora_rank: int = 2, min_beam: int = 2, subspace_groups: int = 8,
+                 active_subspaces: int = 4, key_gate_threshold: float = 0.50):
+        super().__init__()
+        self.d_model = int(d_model)
+        self.window = int(window)
+        self.top_k = int(top_k)
+        self.min_beam = min(int(min_beam), self.top_k)
+        self.confidence_threshold = float(confidence_threshold)
+        self.ambiguity_margin = float(ambiguity_margin)
+        self.router = HLCTC(low=route_low_threshold, high=route_high_threshold)
+        self.diagnostic_confidence = torch.empty(0)
+        self.diagnostic_margin = torch.empty(0)
+        self.q = LoRALinear(d_model, d_model, lora_rank)
+        self.k = LoRALinear(d_model, d_model, lora_rank)
+        self.v = LoRALinear(d_model, d_model, lora_rank)
+        self.out = LoRALinear(d_model, d_model, lora_rank)
+        self.key_gate = DynamicKeyGate(d_model, threshold=key_gate_threshold)
+        self.subspace = HLCTCSubspaceController(d_model, groups=subspace_groups,
+                                                active_groups=active_subspaces)
+        self.cord_encoder = SuperCordEncoder(d_model)
+        self.distance = CordeDLia()
+        self.distance_strength = nn.Parameter(torch.tensor(0.4))
+        self.path_router = nn.Linear(d_model + 1, 4)
+        nn.init.zeros_(self.path_router.weight)
+        with torch.no_grad():
+            self.path_router.bias.copy_(torch.tensor([2.0, -1.0, -1.0, -1.0]))
+        self.crc = CRCField(d_model)
+        self.nucleus = NucleusImmuneStack(d_model, min_beam=self.min_beam, max_beam=self.top_k)
+        self.last_metrics: dict[str, float] = {}
+
+    def _cord_distance(self, q_state, k_position, k_tension, k_signature, k_heat):
+        dp = torch.sqrt(((q_state.position.unsqueeze(2) - k_position) ** 2).sum(-1) + 1e-8)
+        dp = dp / (1.0 + dp)
+        dt = (q_state.tension.unsqueeze(2) - k_tension).abs().squeeze(-1)
+        ds = 1.0 - (q_state.signature.unsqueeze(2) * k_signature).sum(-1).clamp(-1.0, 1.0)
+        dh = (q_state.heat.unsqueeze(2) - k_heat).abs().squeeze(-1)
+        cw = F.softplus(self.distance.raw_weights)
+        cw = cw / cw.sum().clamp_min(1e-8)
+        dist = cw[0] * dp + cw[1] * dt + cw[2] * ds + cw[3] * dh
+        return dist
+
+    def _beam_sizes(self, risk, integrity_alarm, available, plan=None):
+        sizes = self.nucleus.immunity_policy.beam_size(
+            risk, integrity_alarm, min(available, self.top_k))
+        if plan is not None:
+            sizes = sizes.clamp(max=max(1, min(int(plan.max_active_keys), available)))
+        return sizes
+
+    def _mix_paths(self, hidden, risk, cof_gates, local, shared, prefix, decayed, plan=None):
+        logits = self.path_router(torch.cat((hidden, risk.unsqueeze(-1)), dim=-1))
+        weights = torch.softmax(logits, dim=-1) * cof_gates
+        # VPU selects a resource-bounded two-path schedule or the full four-path schedule.
+        if plan is not None and not plan.parallel_paths:
+            schedule = torch.tensor([1.0, 1.0, 0.0, 0.0], device=hidden.device, dtype=hidden.dtype)
+            weights = weights * schedule
+        weights = weights / weights.sum(-1, keepdim=True).clamp_min(1e-8)
+        paths = torch.stack((local, shared, prefix, decayed), dim=-2)
+        mixed = (weights.unsqueeze(-1) * paths).sum(dim=-2)
+        return mixed, weights
+
+    def forward(self, x: torch.Tensor, shared_k: torch.Tensor | None = None,
+                shared_v: torch.Tensor | None = None, shared_gate: torch.Tensor | None = None,
+                plan=None) -> torch.Tensor:
+        bsz, seq_len, dim = x.shape
+        # Stage 1: TSN-Core and Mobile Sandbox inspect/sanitize before any projection.
+        risk = self.nucleus.tsn_core(x)
+        safe, quarantined = self.nucleus.mobile_sandbox(x)
+        phase0_alarm = self.nucleus.phase0(x, risk)
+        cof = self.nucleus.cof(safe)
+        qmask, subspace_gates = self.subspace(safe)
+        q = self.q(safe) * qmask
+
+        # Stage 2: Dynamic Keyboard gates the token before K/V projections.
+        gate, gate_probability = self.key_gate(safe)
+        gated_input = safe * gate
+        k, v = self.k(gated_input), self.v(gated_input)
+        integrity_alarm = self.nucleus.adn_emb_com_auditor(k, v, gate, subspace_gates)
+        subspace_alarm = (~torch.isfinite(subspace_gates).all(dim=-1)) | ((subspace_gates > 0.5).sum(dim=-1) < 1)
+        force_fallback = phase0_alarm | quarantined | integrity_alarm | subspace_alarm
+        self.diagnostic_confidence = torch.sigmoid(-risk).detach().flatten().cpu()
+
+        # Stage 3: local causal candidate set; K/V are precomputed exactly once per token/layer.
+        offsets = torch.arange(self.window - 1, -1, -1, device=x.device)
+        t = torch.arange(seq_len, device=x.device).unsqueeze(1)
+        idx = (t - offsets.unsqueeze(0)).clamp_min(0)
+        temporal_valid = t - offsets.unsqueeze(0) >= 0
+        k_win, v_win = k[:, idx, :], v[:, idx, :]
+        gate_win = gate[:, idx, :].squeeze(-1) > 0.5
+        valid = temporal_valid.unsqueeze(0) & gate_win
+        q_exp = q.unsqueeze(2)
+        qmask_exp = qmask.unsqueeze(2)
+        sub_k = k_win * qmask_exp
+        scores = (q_exp * sub_k).sum(-1) / (dim ** 0.5)
+        cord_state = self.cord_encoder(safe)
+        dist = self._cord_distance(
+            cord_state, cord_state.position[:, idx, :], cord_state.tension[:, idx, :],
+            cord_state.signature[:, idx, :], cord_state.heat[:, idx, :])
+        scores = scores - F.softplus(self.distance_strength) * dist
+        scores = scores.masked_fill(~valid, torch.finfo(scores.dtype).min)
+
+        max_keep = min(self.top_k, self.window)
+        top_scores, top_idx = torch.topk(scores, k=max_keep, dim=-1)
+        selected_valid = torch.gather(valid, 2, top_idx)
+        beam_sizes = self._beam_sizes(risk, integrity_alarm, max_keep, plan)
+        beam_alarm = self.nucleus.immunity_policy.audit_beam(beam_sizes, max_keep)
+        rank = torch.arange(max_keep, device=x.device).view(1, 1, -1)
+        beam_mask = rank < beam_sizes.unsqueeze(-1)
+        selected_valid = selected_valid & beam_mask
+        top_scores = top_scores.masked_fill(~selected_valid, torch.finfo(scores.dtype).min)
+        probs = torch.softmax(top_scores, dim=-1)
+        selected_values = torch.gather(v_win * qmask_exp, 2,
+            top_idx.unsqueeze(-1).expand(-1, -1, -1, dim))
+        local = (probs.unsqueeze(-1) * selected_values).sum(dim=2)
+
+        # Stage 4: exact prefix fallback for ambiguous/high-criticality queries.
+        if max_keep >= 2:
+            margin = top_scores[..., 0] - top_scores[..., 1]
+            two_or_more = valid.sum(dim=-1) >= 2
+            margin = torch.where(two_or_more, margin, torch.full_like(margin, float("inf")))
+        else:
+            margin = torch.full((bsz, seq_len), float("inf"), device=x.device, dtype=x.dtype)
+        risk_alarm = risk > self.confidence_threshold
+        ambiguity_alarm = margin < self.ambiguity_margin
+        phase0_or_quarantine_alarm = phase0_alarm | quarantined
+        uncertain = (force_fallback | beam_alarm | risk_alarm | ambiguity_alarm)
+        fallback_count = int(uncertain.sum().detach().cpu())
+        if fallback_count:
+            batch_ids, query_ids = torch.nonzero(uncertain, as_tuple=True)
+            q_rows = q[batch_ids, query_ids]
+            k_rows, v_rows = k[batch_ids], v[batch_ids]
+            query_masks = qmask[batch_ids, query_ids].unsqueeze(1)
+            dense_scores = torch.bmm(k_rows * query_masks, q_rows.unsqueeze(-1)).squeeze(-1) / (dim ** 0.5)
+            pos = torch.arange(seq_len, device=x.device).unsqueeze(0)
+            dense_valid = (pos <= query_ids.unsqueeze(1)) & (gate[batch_ids].squeeze(-1) > 0.5)
+            # Current token is retained as a safety anchor if a learned gate drops an entire prefix.
+            no_valid = ~dense_valid.any(-1)
+            if no_valid.any():
+                dense_valid[no_valid, query_ids[no_valid]] = True
+            dense_scores = dense_scores.masked_fill(~dense_valid, torch.finfo(x.dtype).min)
+            # Reuse the same CordeDLia score in exact fallback.
+            cord_dim = cord_state.position.size(-1)
+            qp = cord_state.position[batch_ids].gather(1, query_ids[:, None, None].expand(-1, 1, cord_dim))
+            qt = cord_state.tension[batch_ids].gather(1, query_ids[:, None, None].expand(-1, 1, 1))
+            qs = cord_state.signature[batch_ids].gather(1, query_ids[:, None, None].expand(-1, 1, cord_dim))
+            qh = cord_state.heat[batch_ids].gather(1, query_ids[:, None, None].expand(-1, 1, 1))
+            ddp = torch.sqrt(((qp - cord_state.position[batch_ids]) ** 2).sum(-1) + 1e-8)
+            ddp = ddp / (1.0 + ddp)
+            ddt = (qt - cord_state.tension[batch_ids]).abs().squeeze(-1)
+            dds = 1.0 - (qs * cord_state.signature[batch_ids]).sum(-1).clamp(-1.0, 1.0)
+            ddh = (qh - cord_state.heat[batch_ids]).abs().squeeze(-1)
+            cw = F.softplus(self.distance.raw_weights); cw = cw / cw.sum().clamp_min(1e-8)
+            dense_dist = cw[0] * ddp + cw[1] * ddt + cw[2] * dds + cw[3] * ddh
+            dense_scores = dense_scores - F.softplus(self.distance_strength) * dense_dist
+            dense_probs = torch.softmax(dense_scores, dim=-1)
+            dense_rows = torch.bmm(dense_probs.unsqueeze(1), v_rows * query_masks).squeeze(1)
+            local = local.clone()
+            local[batch_ids, query_ids] = dense_rows
+        else:
+            dense_probs = None
+
+        # Stage 5: inter-layer shared KV path plus causal memory and temporal paths.
+        if shared_k is not None and shared_v is not None:
+            shared_scores = torch.matmul(q, shared_k.transpose(-1, -2)) / (dim ** 0.5)
+            if shared_gate is not None:
+                shared_scores = shared_scores.masked_fill(shared_gate.squeeze(-1).unsqueeze(1) <= 0.5,
+                                                           torch.finfo(shared_scores.dtype).min)
+            causal = torch.triu(torch.ones(seq_len, seq_len, device=x.device, dtype=torch.bool), diagonal=1)
+            shared_scores = shared_scores.masked_fill(causal.unsqueeze(0), torch.finfo(shared_scores.dtype).min)
+            shared_probs = torch.softmax(shared_scores, dim=-1)
+            shared_context = torch.matmul(shared_probs, shared_v)
+        else:
+            shared_context = torch.zeros_like(local)
+
+        weighted_v = v * gate
+        prefix_den = torch.cumsum(gate, dim=1).clamp_min(1e-6)
+        prefix = torch.cumsum(weighted_v, dim=1) / prefix_den
+        # Exponential causal temporal path; bounded to the configured local window.
+        decay = torch.exp(-torch.arange(self.window - 1, -1, -1, device=x.device,
+                                        dtype=x.dtype) / max(1.0, self.window / 3.0))
+        decay = decay.view(1, 1, self.window, 1)
+        decay_k = (gate_win & temporal_valid.unsqueeze(0)).unsqueeze(-1).to(x.dtype) * decay
+        decayed_num = (v_win * decay_k).sum(dim=2)
+        decayed_den = decay_k.sum(dim=2).clamp_min(1e-6)
+        decayed = decayed_num / decayed_den
+        mixed, path_weights = self._mix_paths(safe, risk, cof, local, shared_context, prefix, decayed, plan)
+
+        crc_context, crc_active = self.crc(mixed, cord_state.confidence)
+        crc_scale = cof[..., 3:4]
+        result = self.out(mixed + crc_context * crc_scale)
+        self.diagnostic_margin = torch.where(torch.isfinite(margin), margin.detach(),
+                                              torch.full_like(margin.detach(), float("inf"))).flatten().cpu()
+        self.last_metrics = {
+            "fallback_queries": float(fallback_count),
+            "query_count": float(bsz * seq_len),
+            "fallback_fraction": float(fallback_count / max(1, bsz * seq_len)),
+            "fallback_due_risk_queries": float(risk_alarm.sum().detach().cpu()),
+            "fallback_due_ambiguity_queries": float(ambiguity_alarm.sum().detach().cpu()),
+            "fallback_due_phase0_or_quarantine_queries": float(phase0_or_quarantine_alarm.sum().detach().cpu()),
+            "crc_inactive_queries": float((~crc_active).sum().detach().cpu()),
+            "mean_confidence": float((1.0 - risk).mean().detach().cpu()),
+            "mean_tsn_criticality": float(risk.mean().detach().cpu()),
+            "mean_gate_keep_fraction": float((gate > 0.5).float().mean().detach().cpu()),
+            "active_subspace_fraction": float((subspace_gates > 0.5).float().mean().detach().cpu()),
+            "mean_dynamic_beam": float(beam_sizes.float().mean().detach().cpu()),
+            "quarantined_queries": float(quarantined.sum().detach().cpu()),
+            "integrity_alarm_queries": float(integrity_alarm.sum().detach().cpu()),
+            "subspace_incoherent_queries": float(subspace_alarm.sum().detach().cpu()),
+            "beam_anomaly_queries": float(beam_alarm.sum().detach().cpu()),
+            "memory_budget_alarm": float(self.nucleus.immunity_policy.memory_budget_alarm(plan)),
+            "estimated_activation_bytes": float(0 if plan is None else plan.estimated_activation_bytes),
+            "route_0_queries": float((risk < 0.35).sum().detach().cpu()),
+            "route_1_queries": float(((risk >= 0.35) & (risk < 0.70)).sum().detach().cpu()),
+            "route_2_queries": float((risk >= 0.70).sum().detach().cpu()),
+            "path_local_mean": float(path_weights[..., 0].mean().detach().cpu()),
+            "path_shared_mean": float(path_weights[..., 1].mean().detach().cpu()),
+            "path_prefix_mean": float(path_weights[..., 2].mean().detach().cpu()),
+            "path_decay_mean": float(path_weights[..., 3].mean().detach().cpu()),
+            "shared_kv_reused": float(shared_k is not None),
+            "shared_kv_bytes": float(0 if shared_k is None else shared_k.numel() * shared_k.element_size() * 2),
+            "nucleus_tsn_core_invoked": 1.0,
+            "nucleus_mobile_sandbox_invoked": 1.0,
+            "nucleus_phase0_invoked": 1.0,
+            "nucleus_cof_invoked": 1.0,
+            "nucleus_adn_emb_com_auditor_invoked": 1.0,
+            "nucleus_immunity_policy_invoked": 1.0,
+            "kv_keys_projected_once_for_layer": float(seq_len),
+        }
+        return result
+
+    def forward_step(self, x: torch.Tensor, cache: AttentionKVCache,
+                     shared_cache: SharedKVCache, plan=None) -> torch.Tensor:
+        # x is exactly one token; shared K/V was projected once at the model level.
+        risk = self.nucleus.tsn_core(x)
+        safe, quarantined = self.nucleus.mobile_sandbox(x)
+        phase0 = self.nucleus.phase0(x, risk)
+        cof = self.nucleus.cof(safe)
+        qmask, subspace_gates = self.subspace(safe)
+        q = self.q(safe) * qmask
+        gate, gate_probability = self.key_gate(safe)
+        gated_input = safe * gate
+        k, v = self.k(gated_input), self.v(gated_input)
+        cord = self.cord_encoder(safe)
+        cache.append(k, v, gate, cord)
+        shared_scores = torch.matmul(q, shared_cache.key.transpose(-1, -2)) / (self.d_model ** 0.5)
+        shared_scores = shared_scores.masked_fill(shared_cache.gate.squeeze(-1).unsqueeze(1) <= 0.5,
+                                                  torch.finfo(shared_scores.dtype).min)
+        shared_context = torch.matmul(torch.softmax(shared_scores, dim=-1), shared_cache.value)
+
+        all_k, all_v = cache.key, cache.value
+        all_gate = cache.gate.squeeze(-1) > 0.5
+        # The sparse/local path is restricted to the same rolling window as full-sequence attention.
+        w = min(all_k.size(1), self.window)
+        local_k, local_v = all_k[:, -w:], all_v[:, -w:]
+        local_gate = cache.gate[:, -w:].squeeze(-1) > 0.5
+        qk = q * qmask
+        sub_k = local_k * qmask
+        scores = torch.matmul(qk, sub_k.transpose(-1, -2)) / (self.d_model ** 0.5)
+        dist_p = torch.sqrt(((cord.position - cache.position[:, -w:]) ** 2).sum(-1) + 1e-8)
+        dist_p = dist_p / (1.0 + dist_p)
+        dist_t = (cord.tension - cache.tension[:, -w:]).abs().squeeze(-1)
+        dist_s = 1.0 - (cord.signature * cache.signature[:, -w:]).sum(-1).clamp(-1.0, 1.0)
+        dist_h = (cord.heat - cache.heat[:, -w:]).abs().squeeze(-1)
+        cw = F.softplus(self.distance.raw_weights); cw = cw / cw.sum().clamp_min(1e-8)
+        dist = cw[0] * dist_p + cw[1] * dist_t + cw[2] * dist_s + cw[3] * dist_h
+        scores = scores - F.softplus(self.distance_strength) * dist.unsqueeze(1)
+        scores = scores.masked_fill(~local_gate.unsqueeze(1), torch.finfo(scores.dtype).min)
+        integrity = self.nucleus.adn_emb_com_auditor(all_k, all_v, cache.gate, subspace_gates)
+        subspace_alarm = (~torch.isfinite(subspace_gates).all(dim=-1)) | ((subspace_gates > 0.5).sum(dim=-1) < 1)
+        force = phase0 | quarantined | integrity.any(-1, keepdim=True) | subspace_alarm
+        max_keep = min(self.top_k, local_k.size(1))
+        top_scores, top_idx = torch.topk(scores, k=max_keep, dim=-1)
+        beam = self._beam_sizes(risk, integrity.any(-1, keepdim=True), max_keep, plan)
+        beam_alarm = self.nucleus.immunity_policy.audit_beam(beam, max_keep)
+        selected = torch.arange(max_keep, device=x.device).view(1, 1, -1) < beam.unsqueeze(-1)
+        top_scores = top_scores.masked_fill(~selected, torch.finfo(scores.dtype).min)
+        probs = torch.softmax(top_scores, dim=-1)
+        selected_values = torch.gather(local_v * qmask, 1,
+            top_idx.squeeze(1).unsqueeze(-1).expand(-1, -1, self.d_model)).unsqueeze(1)
+        local = (probs.unsqueeze(-1) * selected_values).sum(dim=2)
+        if max_keep >= 2:
+            margin = top_scores[..., 0] - top_scores[..., 1]
+        else:
+            margin = torch.full((x.size(0), 1), float("inf"), device=x.device, dtype=x.dtype)
+        risk_alarm = risk > self.confidence_threshold
+        ambiguity_alarm = margin < self.ambiguity_margin
+        phase0_or_quarantine_alarm = phase0 | quarantined
+        uncertain = force | beam_alarm | risk_alarm | ambiguity_alarm
+        fallback_count = int(uncertain.sum().detach().cpu())
+        if fallback_count:
+            # Phase-0 fallback is exact over the complete retained causal prefix, not only the local window.
+            dense_scores = torch.matmul(qk, (all_k * qmask).transpose(-1, -2)) / (self.d_model ** 0.5)
+            dp = torch.sqrt(((cord.position - cache.position) ** 2).sum(-1) + 1e-8)
+            dp = dp / (1.0 + dp)
+            dt = (cord.tension - cache.tension).abs().squeeze(-1)
+            ds = 1.0 - (cord.signature * cache.signature).sum(-1).clamp(-1.0, 1.0)
+            dh = (cord.heat - cache.heat).abs().squeeze(-1)
+            dense_dist = cw[0] * dp + cw[1] * dt + cw[2] * ds + cw[3] * dh
+            dense_scores = dense_scores - F.softplus(self.distance_strength) * dense_dist.unsqueeze(1)
+            dense_scores = dense_scores.masked_fill(~all_gate.unsqueeze(1), torch.finfo(scores.dtype).min)
+            dense_probs = torch.softmax(dense_scores, dim=-1)
+            dense = torch.matmul(dense_probs, all_v * qmask)
+            local = torch.where(uncertain.unsqueeze(-1), dense, local)
+        prefix = (all_v * cache.gate).sum(dim=1, keepdim=True) / cache.gate.sum(dim=1, keepdim=True).clamp_min(1e-6)
+        # Last-window exponential path over retained K/V.
+        n = all_v.size(1); w = min(n, self.window)
+        decay = torch.exp(-torch.arange(w - 1, -1, -1, device=x.device, dtype=x.dtype) /
+                          max(1.0, self.window / 3.0)).view(1, 1, w, 1)
+        recent_v = all_v[:, -w:].unsqueeze(1)
+        recent_gate = cache.gate[:, -w:].unsqueeze(1)
+        dw = decay * recent_gate
+        decayed = (recent_v * dw).sum(2) / dw.sum(2).clamp_min(1e-6)
+        mixed, path_weights = self._mix_paths(safe, risk, cof, local, shared_context, prefix, decayed, plan)
+        crc_context, crc_active = cache.append_crc(mixed, cord.confidence)
+        crc_context = torch.sigmoid(self.crc.gate) * crc_context
+        result = self.out(mixed + crc_context * cof[..., 3:4])
+        self.last_metrics = {
+            "fallback_queries": float(fallback_count), "query_count": float(x.size(0)),
+            "fallback_fraction": float(fallback_count / max(1, x.size(0))),
+            "fallback_due_risk_queries": float(risk_alarm.sum().detach().cpu()),
+            "fallback_due_ambiguity_queries": float(ambiguity_alarm.sum().detach().cpu()),
+            "fallback_due_phase0_or_quarantine_queries": float(phase0_or_quarantine_alarm.sum().detach().cpu()),
+            "mean_tsn_criticality": float(risk.mean().detach().cpu()),
+            "mean_gate_keep_fraction": float((gate > 0.5).float().mean().detach().cpu()),
+            "active_subspace_fraction": float((subspace_gates > 0.5).float().mean().detach().cpu()),
+            "mean_dynamic_beam": float(beam.float().mean().detach().cpu()),
+            "quarantined_queries": float(quarantined.sum().detach().cpu()),
+            "integrity_alarm_queries": float(integrity.sum().detach().cpu()),
+            "path_local_mean": float(path_weights[..., 0].mean().detach().cpu()),
+            "path_shared_mean": float(path_weights[..., 1].mean().detach().cpu()),
+            "path_prefix_mean": float(path_weights[..., 2].mean().detach().cpu()),
+            "path_decay_mean": float(path_weights[..., 3].mean().detach().cpu()),
+            "shared_kv_reused": 1.0,
+            "nucleus_tsn_core_invoked": 1.0,
+            "nucleus_mobile_sandbox_invoked": 1.0,
+            "nucleus_phase0_invoked": 1.0,
+            "nucleus_cof_invoked": 1.0,
+            "nucleus_adn_emb_com_auditor_invoked": 1.0,
+            "nucleus_immunity_policy_invoked": 1.0,
+            "kv_keys_projected_once_for_layer": 1.0,
+        }
+        return result

@@ -1,0 +1,13 @@
+{
+  "version": "arch-ultime-sft-fr-v1",
+  "source": "sources/extracted/ARCH_modele_ultime_FR.md",
+  "source_sha256": "f3bf7f6895ea7c6acbdb52d74c477999e265ba41607b2c773baf052c757d0e28",
+  "split_policy": "P01-P08 train; P09-P10 validation; P11-P12 test",
+  "rows": {
+    "train": 8,
+    "validation": 2,
+    "test": 2
+  },
+  "answers_are_verbatim_section_bodies": true,
+  "warning": "Only 12 source-derived QA items; held-out QA tests are internal and small."
+}

@@ -1,0 +1,7 @@
+# Data policy / Politique des données
+
+## English
+The original training corpus was extracted from six project-document families and split by source section into 878 train, 109 validation and 126 internal test chunks. The corpus was French and source-derived. Raw text is intentionally excluded from this package to honor the request not to redistribute supplied source documents. The release includes only `corpus_manifest.json`, `sft_manifest.json`, training summaries and hashes. A data-independent re-training helper is provided; supply a separately authorized `train.jsonl` and `validation.jsonl` outside this package. The historical run cannot be reproduced byte-for-byte without the original approved corpus.
+
+## Français
+Le corpus historique a été extrait de six familles de documents du projet puis séparé par section source en 878 segments train, 109 validation et 126 test interne. Le corpus était en français et dérivé des sources. Le texte brut est volontairement exclu du paquet afin de respecter la demande de ne pas redistribuer les documents fournis. La livraison ne contient que `corpus_manifest.json`, `sft_manifest.json`, les résumés d'entraînement et des hachages. Un script de réentraînement indépendant des données est fourni ; ajoutez un `train.jsonl` et un `validation.jsonl` autorisés à l'extérieur du paquet. L'entraînement historique ne peut pas être reproduit octet par octet sans le corpus original autorisé.

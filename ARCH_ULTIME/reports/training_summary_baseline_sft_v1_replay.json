@@ -1,0 +1,19 @@
+{
+  "model": "baseline",
+  "completed_steps": 300,
+  "target_steps": 300,
+  "complete": true,
+  "best_validation_answer_ce": 2.513768713894196,
+  "best_validation_answer_perplexity": 12.351391315994563,
+  "train_qa_items": 8,
+  "validation_qa_items": 2,
+  "segmentation": {
+    "target_width_bytes": 48,
+    "add_bos": false,
+    "context_length_bytes": 96,
+    "train_segments": 135,
+    "validation_segments": 30
+  },
+  "trainable_parameters": 107755,
+  "base_checkpoint_sha256": "54c3e7a30d0bb9244bb2b4cbfcb9c50bb92e60ce3e79edf88cfdf12fd50434fb"
+}

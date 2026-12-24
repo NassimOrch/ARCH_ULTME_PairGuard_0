@@ -1,0 +1,103 @@
+{
+  "status": "RESEARCH_ONLY_MATCHED_EVALUATION",
+  "protocol": {
+    "device": "CPU",
+    "torch_threads": 1,
+    "sequence_length_bytes": 96,
+    "batch_size": 1,
+    "latency_warmups": 5,
+    "latency_measured_runs": 40,
+    "validation_rows": 109,
+    "test_rows": 126,
+    "loss": "UTF-8 byte-level next-byte cross entropy, PAD excluded",
+    "latency_scope": "forward only; excludes tokenization, generation loop, I/O and batching"
+  },
+  "data": {
+    "validation_sha256": "a0a14092d97392c42c0b6baaf20478b9c78d45bd08800f08a88f2ee79722ae3a",
+    "test_sha256": "221a98efbd8b759eba6f7f3e640aa42664f9516684663a91b12b457945709c58",
+    "external_ood": false
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "pytorch": "2.10.0+cpu"
+  },
+  "models": {
+    "ARCH_ULTIME_baseline": {
+      "parameter_count": 109901,
+      "validation": {
+        "cross_entropy_per_byte": 2.40559523870818,
+        "tokens": 55221,
+        "batches": 636
+      },
+      "test": {
+        "cross_entropy_per_byte": 2.398944369462985,
+        "tokens": 55675,
+        "batches": 647
+      },
+      "forward_latency": {
+        "warmup_runs": 5,
+        "measured_runs": 40,
+        "median_ms": 8.687808000104269,
+        "p95_ms": 13.280549000000974,
+        "p99_ms": 36.08608700005789,
+        "forward_tokens_per_second": 11049.967954960312
+      },
+      "checkpoint": "ARCH_ULTIME_baseline_sft_v1_replay.pt",
+      "checkpoint_sha256": "9404756c5067bca066d986665f612a819976773bce4ff4bba00c3742b4584cfd"
+    },
+    "ARCH_ULTIME_ACCE_C_EMB": {
+      "parameter_count": 134393,
+      "validation": {
+        "cross_entropy_per_byte": 2.475019975236246,
+        "tokens": 55221,
+        "batches": 636
+      },
+      "test": {
+        "cross_entropy_per_byte": 2.4709221375700494,
+        "tokens": 55675,
+        "batches": 647
+      },
+      "forward_latency": {
+        "warmup_runs": 5,
+        "measured_runs": 40,
+        "median_ms": 10.817925499964076,
+        "p95_ms": 16.297653000037826,
+        "p99_ms": 37.56925500010766,
+        "forward_tokens_per_second": 8874.15983779134
+      },
+      "checkpoint": "ARCH_ULTIME_ACCE_C_EMB_120steps.pt",
+      "checkpoint_sha256": "7b04676f87a3aafe150f78d4ec80ab9ae32e83a22ebfd55bed413877e455cc9d",
+      "latency_change_vs_arch_baseline_percent": 24.51846886849067
+    },
+    "Transformer_baseline": {
+      "parameter_count": 107755,
+      "validation": {
+        "cross_entropy_per_byte": 2.782003030590287,
+        "tokens": 55221,
+        "batches": 636
+      },
+      "test": {
+        "cross_entropy_per_byte": 2.758831585822857,
+        "tokens": 55675,
+        "batches": 647
+      },
+      "forward_latency": {
+        "warmup_runs": 5,
+        "measured_runs": 40,
+        "median_ms": 1.0279230000378448,
+        "p95_ms": 2.2111399998721026,
+        "p99_ms": 2.684343000055378,
+        "forward_tokens_per_second": 93392.20933519884
+      },
+      "checkpoint": "Transformer_baseline_sft_v1_replay.pt",
+      "checkpoint_sha256": "6c1eb55fd85a1d8925538d5d7315923536bf4e3d61fce1d89542b0b81daed4d5"
+    }
+  },
+  "limitations": [
+    "One training seed and a small source-derived corpus; not an independent external benchmark.",
+    "The ACCE-C implementation is a four-view adaptation to ARCH_ULTIME, not a byte-identical port of the five-view ARCH 1.0 ACCE implementation.",
+    "ACCE adaptation was trained for 120 updates with batch size 2 and sequence length 32; the matched evaluation uses sequence length 96.",
+    "No human-rated generation-quality evaluation or external OOD evaluation was performed.",
+    "Forward latency is not end-to-end generation latency."
+  ]
+}

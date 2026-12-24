@@ -1,0 +1,534 @@
+{
+  "status": "COMPLETED_ARCHITECTURE_FULL_HELDOUT_EVALUATION",
+  "protocol": {
+    "device": "CPU",
+    "torch_threads": 1,
+    "sequence_length_bytes": 96,
+    "batch_size": 8,
+    "loss": "UTF-8 next-byte cross entropy; PAD excluded",
+    "forward_latency": "warmup 5, median and p95; excludes tokenization and generation",
+    "generation_latency": "deterministic 16-token generation after 5-byte prompt; includes incremental cache"
+  },
+  "data": {
+    "validation_rows": 109,
+    "test_rows": 126,
+    "validation_sha256": "a0a14092d97392c42c0b6baaf20478b9c78d45bd08800f08a88f2ee79722ae3a",
+    "test_sha256": "221a98efbd8b759eba6f7f3e640aa42664f9516684663a91b12b457945709c58",
+    "corpus_type": "source-derived internal corpus; no external OOD data"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "pytorch": "2.10.0+cpu"
+  },
+  "models": {
+    "ARCH_ULTIME_complete_v1": {
+      "parameters": 119039,
+      "validation": {
+        "cross_entropy_per_byte": 2.3188863159385273,
+        "predicted_bytes": 55221,
+        "windows": 636,
+        "rows": 109,
+        "runtime_mechanism_diagnostics": {
+          "attention_layers": [
+            {
+              "fallback_queries": 61056.0,
+              "query_count": 61056.0,
+              "fallback_fraction": 1.0,
+              "fallback_due_risk_queries": 61056.0,
+              "fallback_due_ambiguity_queries": 2373.0,
+              "fallback_due_phase0_or_quarantine_queries": 0.0,
+              "crc_inactive_queries": 0.0,
+              "quarantined_queries": 0.0,
+              "integrity_alarm_queries": 13763.0,
+              "subspace_incoherent_queries": 0.0,
+              "beam_anomaly_queries": 0.0,
+              "memory_budget_alarm": 0.0,
+              "estimated_activation_bytes": 140673024.0,
+              "route_0_queries": 0.0,
+              "route_1_queries": 0.0,
+              "route_2_queries": 61056.0,
+              "shared_kv_reused": 80.0,
+              "shared_kv_bytes": 23445504.0,
+              "nucleus_tsn_core_invoked": 80.0,
+              "nucleus_mobile_sandbox_invoked": 80.0,
+              "nucleus_phase0_invoked": 80.0,
+              "nucleus_cof_invoked": 80.0,
+              "nucleus_adn_emb_com_auditor_invoked": 80.0,
+              "nucleus_immunity_policy_invoked": 80.0,
+              "kv_keys_projected_once_for_layer": 7680.0,
+              "mean_confidence": 0.11772950134187374,
+              "mean_tsn_criticality": 0.8822704954717144,
+              "mean_gate_keep_fraction": 0.7073997690242791,
+              "active_subspace_fraction": 0.5,
+              "mean_dynamic_beam": 5.225416027524936,
+              "path_local_mean": 0.5963899039622372,
+              "path_shared_mean": 0.11001452602118066,
+              "path_prefix_mean": 0.09290652084837919,
+              "path_decay_mean": 0.2006890555410265
+            },
+            {
+              "fallback_queries": 14276.0,
+              "query_count": 61056.0,
+              "fallback_fraction": 0.23381813417190775,
+              "fallback_due_risk_queries": 0.0,
+              "fallback_due_ambiguity_queries": 3331.0,
+              "fallback_due_phase0_or_quarantine_queries": 0.0,
+              "crc_inactive_queries": 0.0,
+              "quarantined_queries": 0.0,
+              "integrity_alarm_queries": 11646.0,
+              "subspace_incoherent_queries": 0.0,
+              "beam_anomaly_queries": 0.0,
+              "memory_budget_alarm": 0.0,
+              "estimated_activation_bytes": 140673024.0,
+              "route_0_queries": 103.0,
+              "route_1_queries": 60953.0,
+              "route_2_queries": 0.0,
+              "shared_kv_reused": 80.0,
+              "shared_kv_bytes": 23445504.0,
+              "nucleus_tsn_core_invoked": 80.0,
+              "nucleus_mobile_sandbox_invoked": 80.0,
+              "nucleus_phase0_invoked": 80.0,
+              "nucleus_cof_invoked": 80.0,
+              "nucleus_adn_emb_com_auditor_invoked": 80.0,
+              "nucleus_immunity_policy_invoked": 80.0,
+              "kv_keys_projected_once_for_layer": 7680.0,
+              "mean_confidence": 0.6412996837178117,
+              "mean_tsn_criticality": 0.35870032059321616,
+              "mean_gate_keep_fraction": 0.6404939751205204,
+              "active_subspace_fraction": 0.5,
+              "mean_dynamic_beam": 3.572228773584906,
+              "path_local_mean": 0.6307827972765988,
+              "path_shared_mean": 0.11944038922306877,
+              "path_prefix_mean": 0.08034092801734337,
+              "path_decay_mean": 0.16943588131253826
+            }
+          ],
+          "hme_shmef_pq_hnsw": {
+            "hme_candidate_count": 640.0,
+            "shmef_active_groups": 160.0,
+            "pq_code_count": 244224.0,
+            "hme_materialized_tokens": 61056.0,
+            "hme_exact_group_fallback_tokens": 0.0,
+            "hme_hnsw_coverage_fraction": 1.0,
+            "hme_active_blocks_per_token": 16.0
+          },
+          "hnsw_index": {
+            "vector_count": 32,
+            "max_level": 1,
+            "entry_point": 0
+          },
+          "vpu_plan": {
+            "mode": "parallel",
+            "max_active_keys": 8,
+            "parallel_paths": true,
+            "max_cpu_threads": 1,
+            "estimated_activation_bytes": 884736
+          },
+          "shared_kv": {
+            "projected_once_before_layer_loop": true,
+            "reused_by_attention_layers": 2,
+            "projection_module": "ARCHS.shared_kv_projector"
+          },
+          "incremental_cache": {
+            "shared_kv_and_per_layer_kv": true,
+            "bounded_context": 96,
+            "absolute_position_rebase_at_context_overflow": true
+          }
+        }
+      },
+      "test": {
+        "cross_entropy_per_byte": 2.3128927780857094,
+        "predicted_bytes": 55675,
+        "windows": 647,
+        "rows": 126,
+        "runtime_mechanism_diagnostics": {
+          "attention_layers": [
+            {
+              "fallback_queries": 62112.0,
+              "query_count": 62112.0,
+              "fallback_fraction": 1.0,
+              "fallback_due_risk_queries": 62112.0,
+              "fallback_due_ambiguity_queries": 2422.0,
+              "fallback_due_phase0_or_quarantine_queries": 0.0,
+              "crc_inactive_queries": 0.0,
+              "quarantined_queries": 0.0,
+              "integrity_alarm_queries": 14198.0,
+              "subspace_incoherent_queries": 0.0,
+              "beam_anomaly_queries": 0.0,
+              "memory_budget_alarm": 0.0,
+              "estimated_activation_bytes": 143106048.0,
+              "route_0_queries": 0.0,
+              "route_1_queries": 0.0,
+              "route_2_queries": 62112.0,
+              "shared_kv_reused": 81.0,
+              "shared_kv_bytes": 23851008.0,
+              "nucleus_tsn_core_invoked": 81.0,
+              "nucleus_mobile_sandbox_invoked": 81.0,
+              "nucleus_phase0_invoked": 81.0,
+              "nucleus_cof_invoked": 81.0,
+              "nucleus_adn_emb_com_auditor_invoked": 81.0,
+              "nucleus_immunity_policy_invoked": 81.0,
+              "kv_keys_projected_once_for_layer": 7776.0,
+              "mean_confidence": 0.11773128253645285,
+              "mean_tsn_criticality": 0.8822687194557426,
+              "mean_gate_keep_fraction": 0.7077054349126919,
+              "active_subspace_fraction": 0.5,
+              "mean_dynamic_beam": 5.22858708866597,
+              "path_local_mean": 0.5933992806505383,
+              "path_shared_mean": 0.11051081669109498,
+              "path_prefix_mean": 0.0936766134393639,
+              "path_decay_mean": 0.20241328647829465
+            },
+            {
+              "fallback_queries": 14762.0,
+              "query_count": 62112.0,
+              "fallback_fraction": 0.23766743946419372,
+              "fallback_due_risk_queries": 0.0,
+              "fallback_due_ambiguity_queries": 3367.0,
+              "fallback_due_phase0_or_quarantine_queries": 0.0,
+              "crc_inactive_queries": 0.0,
+              "quarantined_queries": 0.0,
+              "integrity_alarm_queries": 12070.0,
+              "subspace_incoherent_queries": 0.0,
+              "beam_anomaly_queries": 0.0,
+              "memory_budget_alarm": 0.0,
+              "estimated_activation_bytes": 143106048.0,
+              "route_0_queries": 108.0,
+              "route_1_queries": 62004.0,
+              "route_2_queries": 0.0,
+              "shared_kv_reused": 81.0,
+              "shared_kv_bytes": 23851008.0,
+              "nucleus_tsn_core_invoked": 81.0,
+              "nucleus_mobile_sandbox_invoked": 81.0,
+              "nucleus_phase0_invoked": 81.0,
+              "nucleus_cof_invoked": 81.0,
+              "nucleus_adn_emb_com_auditor_invoked": 81.0,
+              "nucleus_immunity_policy_invoked": 81.0,
+              "kv_keys_projected_once_for_layer": 7776.0,
+              "mean_confidence": 0.6412904189764256,
+              "mean_tsn_criticality": 0.3587095833266905,
+              "mean_gate_keep_fraction": 0.6302968822822689,
+              "active_subspace_fraction": 0.5,
+              "mean_dynamic_beam": 3.582979134098271,
+              "path_local_mean": 0.6276866977881795,
+              "path_shared_mean": 0.1218095066880885,
+              "path_prefix_mean": 0.08076767319413204,
+              "path_decay_mean": 0.1697361217307897
+            }
+          ],
+          "hme_shmef_pq_hnsw": {
+            "hme_candidate_count": 648.0,
+            "shmef_active_groups": 162.0,
+            "pq_code_count": 248448.0,
+            "hme_materialized_tokens": 62112.0,
+            "hme_exact_group_fallback_tokens": 0.0,
+            "hme_hnsw_coverage_fraction": 1.0,
+            "hme_active_blocks_per_token": 16.0
+          },
+          "hnsw_index": {
+            "vector_count": 32,
+            "max_level": 1,
+            "entry_point": 0
+          },
+          "vpu_plan": {
+            "mode": "parallel",
+            "max_active_keys": 8,
+            "parallel_paths": true,
+            "max_cpu_threads": 1,
+            "estimated_activation_bytes": 1548288
+          },
+          "shared_kv": {
+            "projected_once_before_layer_loop": true,
+            "reused_by_attention_layers": 2,
+            "projection_module": "ARCHS.shared_kv_projector"
+          },
+          "incremental_cache": {
+            "shared_kv_and_per_layer_kv": true,
+            "bounded_context": 96,
+            "absolute_position_rebase_at_context_overflow": true
+          }
+        }
+      },
+      "forward_latency": {
+        "warmup": 5,
+        "repeats": 15,
+        "median_ms": 34.19510299954709,
+        "p95_ms": 41.77858999992168,
+        "tokens_per_second": 2807.4195302547128
+      },
+      "generation_latency": {
+        "prompt_bytes": 5,
+        "new_tokens": 16,
+        "repeats": 3,
+        "median_ms": 218.42321399981302,
+        "p95_ms": 241.24638800003595,
+        "generated_tokens_per_second": 73.25228718598426
+      },
+      "checkpoint": "ARCH_ULTIME_complete_v1_inference.pt",
+      "checkpoint_sha256": "07d171e98a5ca6ec0a85603c4e40452871b6c369bf33f6f6ec3b16f6e9bd2251"
+    },
+    "Transformer_baseline": {
+      "parameters": 107755,
+      "validation": {
+        "cross_entropy_per_byte": 2.5937695812974795,
+        "predicted_bytes": 55221,
+        "windows": 636,
+        "rows": 109
+      },
+      "test": {
+        "cross_entropy_per_byte": 2.5908497321578916,
+        "predicted_bytes": 55675,
+        "windows": 647,
+        "rows": 126
+      },
+      "forward_latency": {
+        "warmup": 5,
+        "repeats": 15,
+        "median_ms": 0.8621490005680243,
+        "p95_ms": 1.582143000632641,
+        "tokens_per_second": 111349.66222398992
+      },
+      "generation_latency": {
+        "prompt_bytes": 5,
+        "new_tokens": 16,
+        "repeats": 3,
+        "median_ms": 7.435708999764756,
+        "p95_ms": 8.106910000606149,
+        "generated_tokens_per_second": 2151.778667038502
+      },
+      "checkpoint": "best_baseline.pt",
+      "checkpoint_sha256": "54c3e7a30d0bb9244bb2b4cbfcb9c50bb92e60ce3e79edf88cfdf12fd50434fb"
+    }
+  },
+  "runtime_mechanism_diagnostics": {
+    "validation": {
+      "attention_layers": [
+        {
+          "fallback_queries": 61056.0,
+          "query_count": 61056.0,
+          "fallback_fraction": 1.0,
+          "fallback_due_risk_queries": 61056.0,
+          "fallback_due_ambiguity_queries": 2373.0,
+          "fallback_due_phase0_or_quarantine_queries": 0.0,
+          "crc_inactive_queries": 0.0,
+          "quarantined_queries": 0.0,
+          "integrity_alarm_queries": 13763.0,
+          "subspace_incoherent_queries": 0.0,
+          "beam_anomaly_queries": 0.0,
+          "memory_budget_alarm": 0.0,
+          "estimated_activation_bytes": 140673024.0,
+          "route_0_queries": 0.0,
+          "route_1_queries": 0.0,
+          "route_2_queries": 61056.0,
+          "shared_kv_reused": 80.0,
+          "shared_kv_bytes": 23445504.0,
+          "nucleus_tsn_core_invoked": 80.0,
+          "nucleus_mobile_sandbox_invoked": 80.0,
+          "nucleus_phase0_invoked": 80.0,
+          "nucleus_cof_invoked": 80.0,
+          "nucleus_adn_emb_com_auditor_invoked": 80.0,
+          "nucleus_immunity_policy_invoked": 80.0,
+          "kv_keys_projected_once_for_layer": 7680.0,
+          "mean_confidence": 0.11772950134187374,
+          "mean_tsn_criticality": 0.8822704954717144,
+          "mean_gate_keep_fraction": 0.7073997690242791,
+          "active_subspace_fraction": 0.5,
+          "mean_dynamic_beam": 5.225416027524936,
+          "path_local_mean": 0.5963899039622372,
+          "path_shared_mean": 0.11001452602118066,
+          "path_prefix_mean": 0.09290652084837919,
+          "path_decay_mean": 0.2006890555410265
+        },
+        {
+          "fallback_queries": 14276.0,
+          "query_count": 61056.0,
+          "fallback_fraction": 0.23381813417190775,
+          "fallback_due_risk_queries": 0.0,
+          "fallback_due_ambiguity_queries": 3331.0,
+          "fallback_due_phase0_or_quarantine_queries": 0.0,
+          "crc_inactive_queries": 0.0,
+          "quarantined_queries": 0.0,
+          "integrity_alarm_queries": 11646.0,
+          "subspace_incoherent_queries": 0.0,
+          "beam_anomaly_queries": 0.0,
+          "memory_budget_alarm": 0.0,
+          "estimated_activation_bytes": 140673024.0,
+          "route_0_queries": 103.0,
+          "route_1_queries": 60953.0,
+          "route_2_queries": 0.0,
+          "shared_kv_reused": 80.0,
+          "shared_kv_bytes": 23445504.0,
+          "nucleus_tsn_core_invoked": 80.0,
+          "nucleus_mobile_sandbox_invoked": 80.0,
+          "nucleus_phase0_invoked": 80.0,
+          "nucleus_cof_invoked": 80.0,
+          "nucleus_adn_emb_com_auditor_invoked": 80.0,
+          "nucleus_immunity_policy_invoked": 80.0,
+          "kv_keys_projected_once_for_layer": 7680.0,
+          "mean_confidence": 0.6412996837178117,
+          "mean_tsn_criticality": 0.35870032059321616,
+          "mean_gate_keep_fraction": 0.6404939751205204,
+          "active_subspace_fraction": 0.5,
+          "mean_dynamic_beam": 3.572228773584906,
+          "path_local_mean": 0.6307827972765988,
+          "path_shared_mean": 0.11944038922306877,
+          "path_prefix_mean": 0.08034092801734337,
+          "path_decay_mean": 0.16943588131253826
+        }
+      ],
+      "hme_shmef_pq_hnsw": {
+        "hme_candidate_count": 640.0,
+        "shmef_active_groups": 160.0,
+        "pq_code_count": 244224.0,
+        "hme_materialized_tokens": 61056.0,
+        "hme_exact_group_fallback_tokens": 0.0,
+        "hme_hnsw_coverage_fraction": 1.0,
+        "hme_active_blocks_per_token": 16.0
+      },
+      "hnsw_index": {
+        "vector_count": 32,
+        "max_level": 1,
+        "entry_point": 0
+      },
+      "vpu_plan": {
+        "mode": "parallel",
+        "max_active_keys": 8,
+        "parallel_paths": true,
+        "max_cpu_threads": 1,
+        "estimated_activation_bytes": 884736
+      },
+      "shared_kv": {
+        "projected_once_before_layer_loop": true,
+        "reused_by_attention_layers": 2,
+        "projection_module": "ARCHS.shared_kv_projector"
+      },
+      "incremental_cache": {
+        "shared_kv_and_per_layer_kv": true,
+        "bounded_context": 96,
+        "absolute_position_rebase_at_context_overflow": true
+      }
+    },
+    "test": {
+      "attention_layers": [
+        {
+          "fallback_queries": 62112.0,
+          "query_count": 62112.0,
+          "fallback_fraction": 1.0,
+          "fallback_due_risk_queries": 62112.0,
+          "fallback_due_ambiguity_queries": 2422.0,
+          "fallback_due_phase0_or_quarantine_queries": 0.0,
+          "crc_inactive_queries": 0.0,
+          "quarantined_queries": 0.0,
+          "integrity_alarm_queries": 14198.0,
+          "subspace_incoherent_queries": 0.0,
+          "beam_anomaly_queries": 0.0,
+          "memory_budget_alarm": 0.0,
+          "estimated_activation_bytes": 143106048.0,
+          "route_0_queries": 0.0,
+          "route_1_queries": 0.0,
+          "route_2_queries": 62112.0,
+          "shared_kv_reused": 81.0,
+          "shared_kv_bytes": 23851008.0,
+          "nucleus_tsn_core_invoked": 81.0,
+          "nucleus_mobile_sandbox_invoked": 81.0,
+          "nucleus_phase0_invoked": 81.0,
+          "nucleus_cof_invoked": 81.0,
+          "nucleus_adn_emb_com_auditor_invoked": 81.0,
+          "nucleus_immunity_policy_invoked": 81.0,
+          "kv_keys_projected_once_for_layer": 7776.0,
+          "mean_confidence": 0.11773128253645285,
+          "mean_tsn_criticality": 0.8822687194557426,
+          "mean_gate_keep_fraction": 0.7077054349126919,
+          "active_subspace_fraction": 0.5,
+          "mean_dynamic_beam": 5.22858708866597,
+          "path_local_mean": 0.5933992806505383,
+          "path_shared_mean": 0.11051081669109498,
+          "path_prefix_mean": 0.0936766134393639,
+          "path_decay_mean": 0.20241328647829465
+        },
+        {
+          "fallback_queries": 14762.0,
+          "query_count": 62112.0,
+          "fallback_fraction": 0.23766743946419372,
+          "fallback_due_risk_queries": 0.0,
+          "fallback_due_ambiguity_queries": 3367.0,
+          "fallback_due_phase0_or_quarantine_queries": 0.0,
+          "crc_inactive_queries": 0.0,
+          "quarantined_queries": 0.0,
+          "integrity_alarm_queries": 12070.0,
+          "subspace_incoherent_queries": 0.0,
+          "beam_anomaly_queries": 0.0,
+          "memory_budget_alarm": 0.0,
+          "estimated_activation_bytes": 143106048.0,
+          "route_0_queries": 108.0,
+          "route_1_queries": 62004.0,
+          "route_2_queries": 0.0,
+          "shared_kv_reused": 81.0,
+          "shared_kv_bytes": 23851008.0,
+          "nucleus_tsn_core_invoked": 81.0,
+          "nucleus_mobile_sandbox_invoked": 81.0,
+          "nucleus_phase0_invoked": 81.0,
+          "nucleus_cof_invoked": 81.0,
+          "nucleus_adn_emb_com_auditor_invoked": 81.0,
+          "nucleus_immunity_policy_invoked": 81.0,
+          "kv_keys_projected_once_for_layer": 7776.0,
+          "mean_confidence": 0.6412904189764256,
+          "mean_tsn_criticality": 0.3587095833266905,
+          "mean_gate_keep_fraction": 0.6302968822822689,
+          "active_subspace_fraction": 0.5,
+          "mean_dynamic_beam": 3.582979134098271,
+          "path_local_mean": 0.6276866977881795,
+          "path_shared_mean": 0.1218095066880885,
+          "path_prefix_mean": 0.08076767319413204,
+          "path_decay_mean": 0.1697361217307897
+        }
+      ],
+      "hme_shmef_pq_hnsw": {
+        "hme_candidate_count": 648.0,
+        "shmef_active_groups": 162.0,
+        "pq_code_count": 248448.0,
+        "hme_materialized_tokens": 62112.0,
+        "hme_exact_group_fallback_tokens": 0.0,
+        "hme_hnsw_coverage_fraction": 1.0,
+        "hme_active_blocks_per_token": 16.0
+      },
+      "hnsw_index": {
+        "vector_count": 32,
+        "max_level": 1,
+        "entry_point": 0
+      },
+      "vpu_plan": {
+        "mode": "parallel",
+        "max_active_keys": 8,
+        "parallel_paths": true,
+        "max_cpu_threads": 1,
+        "estimated_activation_bytes": 1548288
+      },
+      "shared_kv": {
+        "projected_once_before_layer_loop": true,
+        "reused_by_attention_layers": 2,
+        "projection_module": "ARCHS.shared_kv_projector"
+      },
+      "incremental_cache": {
+        "shared_kv_and_per_layer_kv": true,
+        "bounded_context": 96,
+        "absolute_position_rebase_at_context_overflow": true
+      }
+    }
+  },
+  "training": {
+    "status": "warm-start fine-tune completed",
+    "training_report": "reports/complete_training_report.json",
+    "cumulative_optimizer_updates": null,
+    "best_validation_subset_ce": null,
+    "best_step": null
+  },
+  "limitations": [
+    "Single seed; corpus is source-derived and not independent.",
+    "Cross-entropy is not human-rated generation quality.",
+    "CPU microbenchmarks are machine-specific and not universal speed claims.",
+    "The HNSW component is a bounded in-process auxiliary graph index, not a distributed database.",
+    "VPU selects a resource-bounded software execution plan and PyTorch thread cap; it does not power down physical CPU cores.",
+    "VPU parallel-path mode denotes independent mathematical attention paths; the implementation may execute them in batched tensor operations rather than OS threads."
+  ]
+}

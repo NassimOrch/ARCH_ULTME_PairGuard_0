@@ -1,0 +1,8 @@
+{
+  "policy_version": "local-demo-acl-v1",
+  "principals": {
+    "local": true,
+    "evaluation": true
+  },
+  "security_scope": "demo locale uniquement; aucune authentification externe, signature cryptographique ou gestion centralisée d'identités n'est fournie"
+}

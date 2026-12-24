@@ -1,0 +1,77 @@
+{
+  "train_qa_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "validation_qa_ids": [
+    "P09",
+    "P10"
+  ],
+  "test_qa_ids": [
+    "P11",
+    "P12"
+  ],
+  "models": {
+    "arch": {
+      "before_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.4059140845330695,
+          "answer_perplexity": 11.088561533662768,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.3105241832815016,
+          "answer_perplexity": 10.079706884295682,
+          "answer_bytes": 1864
+        }
+      },
+      "after_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.2579419887048537,
+          "answer_perplexity": 9.56338734126027,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.2931549989102735,
+          "answer_perplexity": 9.906142298178354,
+          "answer_bytes": 1864
+        }
+      },
+      "sft_best_validation_ce": 2.2579419887048537
+    },
+    "baseline": {
+      "before_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.658117347062068,
+          "answer_perplexity": 14.26939946786793,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.5432120720204368,
+          "answer_perplexity": 12.720464467939385,
+          "answer_bytes": 1864
+        }
+      },
+      "after_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.513768713894196,
+          "answer_perplexity": 12.351391315994563,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.5018035168299857,
+          "answer_perplexity": 12.204485118343422,
+          "answer_bytes": 1864
+        }
+      },
+      "sft_best_validation_ce": 2.513768713894196
+    }
+  },
+  "warning": "Small, source-derived QA set; results indicate memorization/adaptation on a tiny internal task, not broad assistant ability."
+}

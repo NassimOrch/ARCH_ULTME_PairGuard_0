@@ -1,0 +1,33 @@
+{
+  "corpus_version": "arch-ultime-fr-sections-v1",
+  "seed": 20261222,
+  "split_policy": "section-group hash modulo 100: train <80, validation <90, test otherwise",
+  "deduplication": "exact normalized chunk SHA-256; first canonical source retained",
+  "max_chars_per_chunk": 900,
+  "sources": {
+    "corrected_arch_1_fr": "8847997e5e0c4e5c262019d5439202b181ef1070fb08d0b4bde9949ee7a68107",
+    "corrected_arch_2_fr": "137703abb2e42d2b9bc219a65c30694ca965c91e9dc7314c731720ba02d0d422",
+    "corrected_hl_modifier_fr": "82f9bcc3a8b16cd46be3541d95673c1e551070ca29b5e5e99555719539b69dbb",
+    "ultimate_proposal_fr": "f3bf7f6895ea7c6acbdb52d74c477999e265ba41607b2c773baf052c757d0e28",
+    "original_arch_1_fr": "053221cc47191092d61cbd0f1c48e8acf0dd6482408717c2ccc6f0755b5b7248",
+    "original_arch_2_fr": "05c6dfd36decef77c90656c6fd7186c20075cf637eba59ede8faa774820f76e4"
+  },
+  "rows": {
+    "train": 878,
+    "validation": 109,
+    "test": 126
+  },
+  "unique_chunks": 1113,
+  "source_ids": [
+    "corrected_arch_1_fr",
+    "corrected_arch_2_fr",
+    "corrected_hl_modifier_fr",
+    "original_arch_1_fr",
+    "original_arch_2_fr",
+    "ultimate_proposal_fr"
+  ],
+  "limitations": [
+    "holdout interne par sections, pas un benchmark indépendant externe",
+    "les sources corrigées et originales peuvent partager des idées; aucun test OOD externe fourni"
+  ]
+}

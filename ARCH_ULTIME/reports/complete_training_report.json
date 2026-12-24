@@ -1,0 +1,108 @@
+{
+  "status": "COMPLETED_WARM_START_FINETUNE",
+  "steps": 50,
+  "completed_total_steps": 1000,
+  "batch_size": 4,
+  "sequence_length": 96,
+  "device": "cpu",
+  "seed": 20261224,
+  "train_rows": 878,
+  "validation_rows": 109,
+  "warm_start": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_v3.pt",
+  "warm_start_sha256": "f6518bcf0a616802602e9fbc63afbbd27616421015358af819bb19f0f0c1af6d",
+  "resume_parent_checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_v14.pt",
+  "resume_parent_sha256": "a71751c8dc34445ae77666cf553e50a082871ebe04e51e0259f85e89b91df8fb",
+  "prior_origin_sha_mismatch_overridden": false,
+  "new_parameter_count": 4853,
+  "old_parameter_count": 119039,
+  "initial_validation_subset": {
+    "cross_entropy_per_byte": 2.2944815124798645,
+    "tokens": 7073,
+    "batches": 82,
+    "rows": 16
+  },
+  "best_validation_subset_ce": 2.293501214834111,
+  "best_step": 1000,
+  "checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_v15.pt",
+  "history": [
+    {
+      "step": 100,
+      "train_ce": 2.194855213165283,
+      "validation_subset_ce": 2.340810651305911
+    },
+    {
+      "step": 200,
+      "train_ce": 2.7430484294891357,
+      "validation_subset_ce": 2.3350795771198225
+    },
+    {
+      "step": 300,
+      "train_ce": 2.0830109119415283,
+      "validation_subset_ce": 2.328607242616049
+    },
+    {
+      "step": 400,
+      "train_ce": 2.089418649673462,
+      "validation_subset_ce": 2.3227113263704444
+    },
+    {
+      "step": 500,
+      "train_ce": 2.27569842338562,
+      "validation_subset_ce": 2.316363254969416
+    },
+    {
+      "step": 550,
+      "train_ce": 2.1714138984680176,
+      "validation_subset_ce": 2.3133241126784405
+    },
+    {
+      "step": 600,
+      "train_ce": 2.2923941612243652,
+      "validation_subset_ce": 2.311129116698537
+    },
+    {
+      "step": 650,
+      "train_ce": 2.21893572807312,
+      "validation_subset_ce": 2.307619416964841
+    },
+    {
+      "step": 700,
+      "train_ce": 2.3034374713897705,
+      "validation_subset_ce": 2.3066475670155313
+    },
+    {
+      "step": 750,
+      "train_ce": 2.2975614070892334,
+      "validation_subset_ce": 2.303517174555594
+    },
+    {
+      "step": 800,
+      "train_ce": 2.469071865081787,
+      "validation_subset_ce": 2.299950977203011
+    },
+    {
+      "step": 850,
+      "train_ce": 2.125619888305664,
+      "validation_subset_ce": 2.299523112629961
+    },
+    {
+      "step": 900,
+      "train_ce": 2.6468489170074463,
+      "validation_subset_ce": 2.2970220194195954
+    },
+    {
+      "step": 950,
+      "train_ce": 2.1602890491485596,
+      "validation_subset_ce": 2.294475888322776
+    },
+    {
+      "step": 1000,
+      "train_ce": 2.329744815826416,
+      "validation_subset_ce": 2.293501214834111
+    }
+  ],
+  "limitations": [
+    "Single seed and source-derived internal corpus; not an external benchmark.",
+    "This is warm-start fine-tuning after architecture completion, not from-scratch pretraining."
+  ]
+}

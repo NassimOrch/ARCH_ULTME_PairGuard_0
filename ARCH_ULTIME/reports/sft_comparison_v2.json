@@ -1,0 +1,77 @@
+{
+  "train_qa_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "validation_qa_ids": [
+    "P09",
+    "P10"
+  ],
+  "test_qa_ids": [
+    "P11",
+    "P12"
+  ],
+  "models": {
+    "arch": {
+      "before_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.4147242472508417,
+          "answer_perplexity": 11.186685173007769,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.315745521512666,
+          "answer_perplexity": 10.132474081020531,
+          "answer_bytes": 1864
+        }
+      },
+      "after_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.297432631557859,
+          "answer_perplexity": 9.948607897247719,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.272365291742808,
+          "answer_perplexity": 9.702322518466273,
+          "answer_bytes": 1864
+        }
+      },
+      "sft_best_validation_ce": 2.297432631557859
+    },
+    "baseline": {
+      "before_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.6578362977140335,
+          "answer_perplexity": 14.265389625958766,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.5527929379704686,
+          "answer_perplexity": 12.84292322656771,
+          "answer_bytes": 1864
+        }
+      },
+      "after_sft": {
+        "validation": {
+          "answer_cross_entropy": 2.5435043401593203,
+          "answer_perplexity": 12.724182797763364,
+          "answer_bytes": 1374
+        },
+        "test": {
+          "answer_cross_entropy": 2.493680293979563,
+          "answer_perplexity": 12.10574694499575,
+          "answer_bytes": 1864
+        }
+      },
+      "sft_best_validation_ce": 2.5435043401593203
+    }
+  },
+  "warning": "Small, source-derived QA set; results indicate memorization/adaptation on a tiny internal task, not broad assistant ability."
+}

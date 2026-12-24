@@ -1,0 +1,31 @@
+LICENCE PERSONNALISÉE DE RECHERCHE ET D'USAGE COMMERCIAL
+Version 1.0 — 24 décembre 2026
+Auteur/titulaire désigné par le propriétaire du projet : Bensalem Nassim.
+Tous droits réservés.
+
+1. PÉRIMÈTRE ET ATTRIBUTION
+Le présent avis s'applique uniquement au livrable ARCH_ULTIME / PairGuard_arch_v_0 qui l'accompagne, y compris son code, sa documentation et ses artefacts de modèle, sous réserve des avis de tiers. Le propriétaire du projet désigne Bensalem Nassim comme auteur/titulaire unique et exclusif pour ce projet. Le présent avis consigne cette désignation ; il ne constitue pas une vérification juridique indépendante de la chaîne de titularité ou des droits de tiers.
+
+2. CONDITION DE GRATUITÉ
+Une licence sans redevance peut être accordée uniquement tant que le chiffre d'affaires total de l'entreprise, toutes sources de revenus et activités confondues, ne dépasse pas 1 000 000 USD. Les revenus ne peuvent pas être fractionnés entre sociétés affiliées, filiales, marques, produits, départements, contrats ou canaux de paiement pour contourner le seuil. L'accord écrit signé doit définir le périmètre de l'entreprise concernée, la base comptable et la période de mesure. Tant que ces éléments ne sont pas définis dans un accord signé, le présent modèle n'accorde à lui seul aucune autorisation d'usage commercial.
+
+3. TOUT USAGE COMMERCIAL EXIGE UN ACCORD ÉCRIT SIGNÉ
+Tout usage commercial, générateur de revenus, de production, de service hébergé ou d'entreprise, ainsi que tout usage effectué pour le compte d'une entreprise commerciale, exige un accord écrit préalable signé par Bensalem Nassim. Le seuil de revenus de l'article 2 détermine uniquement si un accord sans redevance peut être envisagé ; il n'accorde pas automatiquement de droits commerciaux. L'accord signé doit préciser le périmètre, la durée, les utilisateurs, les droits de redistribution, le support éventuel, les frais et les obligations de déclaration. Aucun droit commercial ne découle du simple téléchargement ou de la possession du paquet.
+
+4. USAGE NON COMMERCIAL LIMITÉ
+Sous réserve du droit applicable et du présent avis, l'usage personnel, académique, de recherche et d'évaluation non commerciale, ainsi que les modifications internes non commerciales, sont permis tant que la licence reste en vigueur, à condition de conserver l'attribution et le présent avis. La redistribution publique, la publication, le miroir, la sous-licence, la vente, la location, l'accès hébergé ou la distribution du code source, des poids, des jeux de données ou des paquets complets sont interdits sans consentement écrit préalable de l'Auteur. L'auteur seul décide du moment et du lieu de publication des Releases officielles.
+
+5. MATÉRIEL DE TIERS
+Aucun droit sur les éléments de tiers au-delà de leurs propres licences n'est accordé. Le destinataire doit examiner séparément tous les avis de tiers avant tout usage ou distribution.
+
+6. PROPRIÉTÉ ET DROITS RÉSERVÉS
+Aucun transfert de propriété n'est réalisé. Tous les droits non expressément accordés sont réservés à l'Auteur. Il s'agit d'une licence personnalisée, non approuvée par l'OSI et non standardisée SPDX.
+
+7. GARANTIE ET RESPONSABILITÉ
+Les logiciels, modèles, checkpoints et documents sont des prototypes de recherche fournis « EN L'ÉTAT », sans garantie expresse ou implicite, notamment d'exactitude, d'adéquation, de non-contrefaçon, de sûreté, de sécurité ou de disponibilité. Dans la mesure maximale permise par la loi, l'Auteur n'est pas responsable des pertes indirectes, accessoires, spéciales ou consécutives.
+
+8. RÉSILIATION
+L'autorisation prend fin automatiquement en cas de violation substantielle. À la résiliation, cessez l'usage concerné et supprimez les copies sous votre contrôle, sauf conservation exigée par la loi. Les clauses relatives à la propriété, aux restrictions, aux garanties et à la responsabilité survivent.
+
+9. DROIT APPLICABLE
+Le présent modèle ne choisit aucun droit applicable ni tribunal compétent. Un accord commercial signé doit compléter cette disposition avec l'aide d'un juriste qualifié dans les juridictions concernées.

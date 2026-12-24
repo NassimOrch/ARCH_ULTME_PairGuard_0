@@ -1,0 +1,25 @@
+{
+  "model": "baseline",
+  "completed_steps": 1700,
+  "target_steps": 1700,
+  "complete": true,
+  "best_validation_ce": 2.5027966868073683,
+  "best_validation_perplexity": 12.21661226771587,
+  "seed": 20261222,
+  "device": "cpu",
+  "parameter_count": 107755,
+  "checkpoint": "best_baseline.pt",
+  "batch_size_schedule": [
+    {
+      "end_step": 650,
+      "batch_size": 8
+    },
+    {
+      "end_step": 1700,
+      "batch_size": 4
+    }
+  ],
+  "training_regime_note": "batch_size 8 for steps 1-650; batch_size 4 for steps 651-1700 for both architectures, after CPU runtime profiling",
+  "validation_checkpoint_selection": "periodic deterministic subset: at most 16 validation documents, first 4*context bytes per document; final report recomputes the entire validation split",
+  "context_bytes": 96
+}
