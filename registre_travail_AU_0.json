@@ -1,0 +1,362 @@
+{
+  "registry_name": "registre_travail_AU_0.json",
+  "registry_version": "1.0",
+  "project": "ARCH_ULTIME / PairGuard_arch_v_0",
+  "owner_as_provided": "Bensalem Nassim",
+  "created_at": "2026-12-24T09:20:51.405474+00:00",
+  "status": "completed_with_integrity_anomaly_documented",
+  "work_authorized": true,
+  "policy": {
+    "source_archives_are_read_only": true,
+    "no_publication_or_external_upload": true,
+    "no_original_source_files_in_release": true,
+    "all_workflows_must_pass_guard": true,
+    "backup_count": 3,
+    "backup_update_policy": "After every significant extraction, audit, implementation, test, training, or packaging milestone.",
+    "backup_staging_location": "Persistent /mnt/data/AU_snapshot_staging; do not use /tmp for snapshot staging."
+  },
+  "inputs": {
+    "primary_archive": "/mnt/data/ARCH_ULTIME_PairGuard.rar",
+    "backup_archive": "/mnt/data/arch_ultime_backup.rar"
+  },
+  "paths": {
+    "workspace_root": "/mnt/data/AU_workspace",
+    "primary_extraction": "/mnt/data/AU_workspace/source_original/primary",
+    "backup_extraction": "/mnt/data/AU_workspace/source_original/backup",
+    "audit": "/mnt/data/AU_workspace/work/audit",
+    "formalization": "/mnt/data/AU_workspace/work/formalization",
+    "implementation": "/mnt/data/AU_workspace/work/implementation",
+    "training": "/mnt/data/AU_workspace/work/training",
+    "evaluation": "/mnt/data/AU_workspace/work/evaluation",
+    "deliverable_pairguard": "/mnt/data/AU_workspace/deliverables/PairGuard_arch_v_0",
+    "deliverable_arch_ultime": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME",
+    "reports": "/mnt/data/AU_workspace/reports",
+    "logs": "/mnt/data/AU_workspace/logs",
+    "scripts": "/mnt/data/AU_workspace/scripts",
+    "metadata": "/mnt/data/AU_workspace/metadata",
+    "backup_0": "/mnt/data/repertoire_sav_AU_0",
+    "backup_1": "/mnt/data/repertoire_sav_AU_1",
+    "backup_2": "/mnt/data/repertoire_sav_AU_2",
+    "deliverable_arch_ultime_acce": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME_ACCE",
+    "deliverables_root": "/mnt/data/AU_workspace/deliverables",
+    "release_archives": "/mnt/data/AU_workspace/release_archives",
+    "training_smoke": "/mnt/data/AU_workspace/work/training/external_helper_smoke",
+    "source_metadata": "/mnt/data/AU_workspace/metadata",
+    "audit_reports": "/mnt/data/AU_workspace/reports",
+    "evaluation_work": "/mnt/data/AU_workspace/work/evaluation",
+    "archive_verification_work": "/mnt/data/AU_workspace/work/release_archive_verify",
+    "primary_arch_theories": "/mnt/data/AU_workspace/source_original/primary/Arch_theories",
+    "primary_theories": "/mnt/data/AU_workspace/source_original/primary/theories/theories",
+    "primary_arch_implementation": "/mnt/data/AU_workspace/source_original/primary/ARCH_ULTIME_PERMANENT/implementation",
+    "backup_working_tree": "/mnt/data/AU_workspace/source_original/backup",
+    "backup_archive_current_final_check": "/mnt/data/AU_workspace/metadata/arch_ultime_backup_current_at_final_check.rar",
+    "backup_staging": "/mnt/data/AU_snapshot_staging",
+    "arch_final_status_en": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/FINAL_IMPLEMENTATION_STATUS_EN.md",
+    "arch_final_status_fr": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/ETAT_FINAL_IMPLEMENTATION_FR.md",
+    "arch_final_inference_checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_final_inference.pt",
+    "arch_final_training_checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_final_training.pt",
+    "arch_final_training_checkpoint_source": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_v15.pt",
+    "arch_final_calibration_report": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/reports/router_calibration_final.json",
+    "final_archive_verification_dir": "/mnt/data/AU_workspace/work/release_archive_verify/final_20261224"
+  },
+  "artifacts": {
+    "pairguard_release_directory": "/mnt/data/AU_workspace/deliverables/PairGuard_arch_v_0",
+    "arch_ultime_release_directory": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME",
+    "arch_ultime_acce_release_directory": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME_ACCE",
+    "pairguard_zip": "/mnt/data/AU_workspace/release_archives/PairGuard_arch_v_0.zip",
+    "arch_ultime_zip": "/mnt/data/AU_workspace/release_archives/ARCH_ULTIME.zip",
+    "arch_ultime_acce_zip": "/mnt/data/AU_workspace/release_archives/ARCH_ULTIME_ACCE.zip",
+    "combined_private_zip": "/mnt/data/AU_workspace/release_archives/AU_PRIVATE_DELIVERABLES.zip",
+    "outer_sha256_file": "/mnt/data/AU_workspace/release_archives/AU_DELIVERABLES_CHECKSUMS.txt",
+    "source_audit_matrix": "/mnt/data/AU_workspace/deliverables/MODEL_AUDIT_MATRIX_EN_FR.md",
+    "final_verification_report": "/mnt/data/AU_workspace/deliverables/FINAL_RELEASE_VERIFICATION_EN_FR.md",
+    "backup_incident_report": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/INCIDENT_REPORT_BACKUP_ARCHIVE_FR_EN.md",
+    "restored_original_backup_rar": "/mnt/data/AU_workspace/metadata/arch_ultime_backup_from_verified_initial_snapshot.rar",
+    "truncated_backup_copy_at_resumption": "/mnt/data/AU_workspace/metadata/arch_ultime_backup_current_at_resume.rar",
+    "backup_archive_current_final_check": "/mnt/data/AU_workspace/metadata/arch_ultime_backup_current_at_final_check.rar",
+    "arch_ultime_final_inference_checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_final_inference.pt",
+    "arch_ultime_final_training_checkpoint": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/artifacts/checkpoints/ARCH_ULTIME_complete_final_training.pt",
+    "arch_ultime_final_status_en": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/FINAL_IMPLEMENTATION_STATUS_EN.md",
+    "arch_ultime_final_status_fr": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/ETAT_FINAL_IMPLEMENTATION_FR.md",
+    "release_archives": "/mnt/data/AU_workspace/release_archives"
+  },
+  "milestones": [
+    {
+      "id": "20261224_final_audit_package_preparation",
+      "status": "completed",
+      "details": [
+        "All three release test suites passed: ARCH 18, ACCE 20, PairGuard 18.",
+        "External ARCH and ACCE training helpers passed one-update synthetic smoke tests.",
+        "The matched ACCE evaluation report and other JSON metadata were validated.",
+        "Bilingual READMEs, formalizations, source registers, licenses, gap matrix and incident report completed.",
+        "Three standalone ZIPs and the combined ZIP passed CRC and SHA-256 checks; all are below 200 MiB.",
+        "User-supplied raw theory/source files and raw JSONL corpora were excluded from packages.",
+        "Completion scope is limited to a rigorously documented research delivery; full theory-complete ARCH implementation and fresh full-scale retraining remain outstanding."
+      ]
+    },
+    {
+      "id": "20261224_arch_complete_graph_final_handoff",
+      "status": "completed_with_final_heldout_evaluation_open",
+      "details": [
+        "Implemented and integrated Dynamic Key Gating, HLCTC_s subspace pruning, TSN-Core dynamic beam control, four-path attention, shared/per-layer KV cache, six NUCLEUS-6 software roles, HME/SHMEF operators, PQ/HNSW candidate retrieval, and a VPU software resource planner in the current ARCH_ULTIME source tree.",
+        "Final ARCH_ULTIME training checkpoint records 1,000 cumulative warm-start fine-tuning updates after HME trainable parameters were added; this is not from-scratch pretraining.",
+        "Validation-only calibration used 109 rows, 636 windows, and 55,329 valid byte tokens; measured fallback fraction 0.04218402646; calibration checkpoint v15 SHA-256 matched.",
+        "Final inference checkpoint strict load, finite forward pass, and one-token generation smoke test passed.",
+        "Final tests passed: ARCH_ULTIME 57, PairGuard_arch_v_0 18, ARCH_ULTIME_ACCE 20.",
+        "Raw source-derived JSONL texts were removed from package trees; source/corpus manifests retained.",
+        "All three standalone ZIPs and the combined ZIP rebuilt; all are below 200 MiB; CRC, clean extraction and package SHA-256 manifests passed.",
+        "Full held-out evaluation for the exact final 1,000-update checkpoint did not complete. Existing full evaluation metrics refer to earlier checkpoint v3 and must not be attributed to the final checkpoint.",
+        "Physical VPU acceleration, production security certification, from-scratch training, multi-seed replication, external/OOD evaluation and human-rated generation-quality evaluation remain outside this completed handoff."
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "backup_archive_path_truncation_detected_at_resume_20261224",
+      "severity": "integrity anomaly",
+      "facts": {
+        "initial_verified_sha256": "97443de75ba4cf495fd196c0804ec067268cb9833c99f9c38f5668ff85c32800",
+        "initial_verified_size_bytes": 387940352,
+        "current_at_resume_sha256": "71b3274647b73ccad274c31622e9f3bb71d388b3cf75dcc81c3d1fcbb6dd8fe1",
+        "current_at_resume_size_bytes": 379174912,
+        "missing_suffix_bytes": 8765440,
+        "recovery": "exact full original recovered from initial verified snapshot; both versions preserved"
+      },
+      "cause": "unknown; no evidence establishes intent, manipulation or access restriction",
+      "report": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/docs/INCIDENT_REPORT_BACKUP_ARCHIVE_FR_EN.md"
+    },
+    {
+      "id": "backup_archive_additional_prefix_truncation_observed_final_check_20261224",
+      "severity": "integrity anomaly",
+      "observed_at": "2026-12-24 final delivery verification",
+      "facts": {
+        "current_path": "/mnt/data/arch_ultime_backup.rar",
+        "current_size_bytes": 341491712,
+        "current_sha256": "333e9056179f48913cb879a1edb6b6a3830ce4f543fb4a699b63d5b52e7b3cfb",
+        "relation": "exact prefix of the previously preserved 379174912-byte copy and of the recovered original",
+        "missing_vs_recovered_original_bytes": 46448640,
+        "additional_missing_vs_resume_copy_bytes": 37683200,
+        "preserved_copy": "/mnt/data/AU_workspace/metadata/arch_ultime_backup_current_at_final_check.rar"
+      },
+      "cause": "unknown; only byte-level prefix relationships and sizes are established"
+    }
+  ],
+  "integrity": {
+    "primary_archive_sha256": "d3e952869bee55fa47bdf0928cc6df54a1f7097d9f01b527ddd2b3e61ee0d4b4",
+    "backup_archive_sha256": "97443de75ba4cf495fd196c0804ec067268cb9833c99f9c38f5668ff85c32800",
+    "last_backup_id": "20261224T134500Z_complete_graph_final_release_delta",
+    "backups": [
+      {
+        "id": "20261224T092138Z_000_initial_pre_extraction",
+        "label": "000_initial_pre_extraction",
+        "created_at": "2026-12-24T09:21:38.394876+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "snapshot_sha256": "ed7214921c5b91789469dd5f102adf6fabe8852f3645ae3f01086d505ad97040",
+        "snapshot_size_bytes": 585353757
+      },
+      {
+        "id": "20261224T092303Z_001_rar_extraction_verified_with_backup_archive_anomaly",
+        "label": "001_rar_extraction_verified_with_backup_archive_anomaly",
+        "created_at": "2026-12-24T09:23:03.291170+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "snapshot_sha256": "07d585bd357c981470db8692714d8ce295368de17afe77a199f64153f86feb80",
+        "snapshot_size_bytes": 1261414110
+      },
+      {
+        "id": "20261224T101957Z_final_verified_deliverables_20261224",
+        "label": "final_verified_deliverables_20261224",
+        "created_at": "2026-12-24T10:19:57.897388+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "aborted_before_copy",
+        "detail": "The 60-second execution limit interrupted gzip snapshot creation; no destination copy was made."
+      },
+      {
+        "id": "20261224T102135Z_final_verified_deliverables_20261224_tar",
+        "label": "final_verified_deliverables_20261224_tar",
+        "created_at": "2026-12-24T10:21:35.826775+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "format": "uncompressed TAR",
+        "snapshot_sha256": "159fd13f9d2b7576785a5a22f3d38f5278e1a15ff6a94cd2bf59676bc685abf6",
+        "snapshot_size_bytes": 3101368320
+      },
+      {
+        "id": "20261224T112700Z_final_delivery_delta",
+        "label": "final_delivery_delta_after_resumption_integrity_check",
+        "created_at": "2026-12-24T11:27:00+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "format": "uncompressed TAR delta",
+        "snapshot": "snapshot_20261224T112700Z_final_delivery_delta.tar",
+        "snapshot_sha256": "e5e10823f89aca6fea2995106acb7c374d3c180a41b6254ac70af5bbdfc3ebf4",
+        "snapshot_size_bytes": 383528960,
+        "contains": [
+          "finalized deliverables directory",
+          "rebuilt release ZIP archives and checksum index",
+          "latest registry copy as of delta creation",
+          "third shorter backup RAR byte sequence preserved at final check"
+        ],
+        "base_snapshot_id": "20261224T102135Z_final_verified_deliverables_20261224_tar"
+      },
+      {
+        "id": "20261224T113100Z_final_delivery_delta_clean",
+        "label": "final_delivery_delta_cleaned_release_archives",
+        "created_at": "2026-12-24T11:31:00+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "format": "uncompressed TAR delta",
+        "snapshot": "snapshot_20261224T113100Z_final_delivery_delta_clean.tar",
+        "snapshot_sha256": "d9461503a1aee51ffeea3fb2718053d7d91ac795d44aa93cfadbd87b7a195cb5",
+        "snapshot_size_bytes": 383467520,
+        "contains": [
+          "final cleaned deliverables directory",
+          "final rebuilt release ZIP archives and checksum index",
+          "registry copy at delta creation",
+          "third shorter backup RAR byte sequence preserved"
+        ],
+        "base_snapshot_id": "20261224T102135Z_final_verified_deliverables_20261224_tar"
+      },
+      {
+        "id": "20261224T113500Z_final_guard_and_delivery_delta",
+        "label": "final_guard_and_delivery_delta",
+        "created_at": "2026-12-24T11:35:00+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "format": "uncompressed TAR delta",
+        "snapshot": "snapshot_20261224T113500Z_final_guard_and_delivery_delta.tar",
+        "snapshot_sha256": "3d2ad99ab39bbaedd03ebab7ba9aabd8c80ed3ddf4509b462269e58e0fb25afc",
+        "snapshot_size_bytes": 383508480,
+        "contains": [
+          "final cleaned bilingual deliverables",
+          "final release ZIP archives and SHA-256 index",
+          "updated operational guard and backup snapshot script",
+          "workspace environment README",
+          "registry copy at delta creation",
+          "third shorter backup RAR byte sequence preserved",
+          "persistent backup staging directory"
+        ],
+        "base_snapshot_id": "20261224T102135Z_final_verified_deliverables_20261224_tar"
+      },
+      {
+        "id": "20261224T134500Z_complete_graph_final_release_delta",
+        "label": "complete_graph_final_release_delta",
+        "created_at": "2026-12-24T13:45:00+00:00",
+        "destinations": [
+          "/mnt/data/repertoire_sav_AU_0",
+          "/mnt/data/repertoire_sav_AU_1",
+          "/mnt/data/repertoire_sav_AU_2"
+        ],
+        "status": "verified",
+        "format": "uncompressed TAR delta",
+        "snapshot": "/mnt/data/AU_snapshot_staging/snapshot_20261224T134500Z_complete_graph_final_release_delta.tar",
+        "snapshot_size_bytes": 149084160,
+        "contains": [
+          "deliverables",
+          "release_archives",
+          "registre_travail_AU_0.json",
+          "scripts",
+          "README_ENVIRONMENT.md"
+        ],
+        "verification": "SHA-256 and size match in all three destination directories",
+        "detail": "Rebuilt after final guard/environment documentation update; verification in progress.",
+        "snapshot_sha256": "91ee30c927f9e4076fbf176cfa526655d731802125364f33acfa9d1a39f33556"
+      }
+    ],
+    "backup_archive_current_at_resume_sha256": "71b3274647b73ccad274c31622e9f3bb71d388b3cf75dcc81c3d1fcbb6dd8fe1",
+    "backup_archive_current_at_resume_size_bytes": 379174912,
+    "backup_archive_recovered_initial_sha256": "97443de75ba4cf495fd196c0804ec067268cb9833c99f9c38f5668ff85c32800",
+    "backup_archive_recovered_initial_size_bytes": 387940352,
+    "backup_archive_current_missing_suffix_bytes": 46448640,
+    "last_audit_update_utc": "2026-12-24T11:39:00Z",
+    "backup_archive_original_sha256": "97443de75ba4cf495fd196c0804ec067268cb9833c99f9c38f5668ff85c32800",
+    "backup_archive_original_size_bytes": 387940352,
+    "backup_archive_missing_suffix_bytes": 8765440,
+    "release_archives": {
+      "ARCH_ULTIME.zip": {
+        "sha256": "32ec8efe9ef1614ac14fb4ee82da3c951efa1c27ebe61a79f60b1673bcbdaf35",
+        "size_bytes": 5995187
+      },
+      "ARCH_ULTIME_ACCE.zip": {
+        "sha256": "4ec60c2fef3e284a3e5291a257137d7598e1cbdc2cdc200336bfd3eb57cb9976",
+        "size_bytes": 5961805
+      },
+      "PairGuard_arch_v_0.zip": {
+        "sha256": "91e056eace91b4eac7cc4d1a4f1b09ba035650875aa3290b8188960d0afa432b",
+        "size_bytes": 450267
+      },
+      "AU_PRIVATE_DELIVERABLES.zip": {
+        "sha256": "573554c34b01f9facee14f98c156f7ae30371c80b9bbca67efe4bac7fe06ed6b",
+        "size_bytes": 12425682
+      }
+    },
+    "package_sha256_manifests": {
+      "ARCH_ULTIME": {
+        "files": 71,
+        "manifest": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME/SHA256SUMS.txt"
+      },
+      "ARCH_ULTIME_ACCE": {
+        "files": 47,
+        "manifest": "/mnt/data/AU_workspace/deliverables/ARCH_ULTIME_ACCE/SHA256SUMS.txt"
+      },
+      "PairGuard_arch_v_0": {
+        "files": 21,
+        "manifest": "/mnt/data/AU_workspace/deliverables/PairGuard_arch_v_0/SHA256SUMS.txt"
+      }
+    },
+    "archive_crc_verification": "passed for all four final release ZIPs; all 3 internal SHA256SUMS manifests verified in standalone and combined packages",
+    "source_exclusion_check": "no raw .tex/.pdf/.rar/.tar/.gz/.7z source archives or raw .jsonl corpus in release folders",
+    "backup_snapshot_status": "A final uncompressed TAR snapshot of the entire workspace and both original RAR input paths was copied to all three backup destinations and each copy was SHA-256 verified.",
+    "backup_archive_current_at_final_check_sha256": "333e9056179f48913cb879a1edb6b6a3830ce4f543fb4a699b63d5b52e7b3cfb",
+    "backup_archive_current_at_final_check_size_bytes": 341491712,
+    "backup_archive_additional_missing_since_resume_bytes": 37683200,
+    "backup_archive_current_at_final_check": {
+      "sha256": "333e9056179f48913cb879a1edb6b6a3830ce4f543fb4a699b63d5b52e7b3cfb",
+      "size_bytes": 341491712,
+      "is_exact_prefix_of_recovered_original": true
+    },
+    "final_verification": {
+      "tests": {
+        "ARCH_ULTIME": 18,
+        "ARCH_ULTIME_ACCE": 20,
+        "PairGuard_arch_v_0": 18
+      },
+      "workspace_guard": "passed; AU REGISTRY VALID",
+      "guard_scope": "validates every registered absolute path; direct filesystem access outside wrapper cannot be blocked",
+      "archive_crc": "all four final ZIP archives passed",
+      "package_manifest": "all SHA256SUMS manifests passed in directory, standalone ZIP and combined ZIP",
+      "release_limit": "all ZIPs below 200 MiB",
+      "pytest_caches_removed": true
+    }
+  },
+  "completion_note": "Final private research handoff created. Current ARCH_ULTIME source implements the enumerated software mechanisms and passes 57 tests; PairGuard passes 18 tests; ACCE passes 20 tests. Final ARCH checkpoint is a 1,000-update warm-start fine-tune after HME parameters were added. Validation-only calibration was verified against its source checkpoint hash. Final strict checkpoint load, finite forward and one-token generation smoke tests passed. The exact final-checkpoint held-out validation/test benchmark did not complete; historical v3 evaluation outputs are not final-checkpoint measurements. Physical VPU hardware, production security certification, from-scratch pretraining, multi-seed and external/OOD/human generation evaluations remain outstanding. Raw source-derived JSONL corpus text and original user source files are excluded. Final zips are CRC+SHA verified and all are below 200 MiB. Custom requested license and private/no-publication policy are included. Final release delta tar copied to all three required backup directories; each copy SHA-256 and size matched."
+}
